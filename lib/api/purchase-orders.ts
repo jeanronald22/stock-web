@@ -9,6 +9,7 @@ export const PurchaseOrderPaths = {
   place: (id: string) => `/v1/purchase-orders/${id}/order`,
   cancel: (id: string) => `/v1/purchase-orders/${id}/cancel`,
   close: (id: string) => `/v1/purchase-orders/${id}/close`,
+  suggestions: "/v1/purchase-orders/suggestions",
 } as const
 
 /** Cycle de vie (stock-api, PurchaseOrderStatus) : une commande en partie reçue se solde. */
@@ -100,6 +101,23 @@ export type PurchaseOrderInput = {
 
 export type PurchaseOrderSearch = { statuses?: PurchaseOrderStatus[] }
 
+/**
+ * Article à recommander dans un dépôt : quantités en unité de base ; [enteredQuantity] dans le
+ * conditionnement d'achat [packagingName] (null : unité de base). [lastPurchaseCost] : dernier prix
+ * d'une unité de base, pour qui voit les coûts.
+ */
+export type PurchaseSuggestion = {
+  item: Item
+  stock: number
+  minQuantity: number
+  maxQuantity: number | null
+  onOrder: number
+  quantity: number
+  enteredQuantity: number
+  packagingName: string | null
+  lastPurchaseCost: number | null
+}
+
 export const purchaseOrderApi = (send: ApiClient) => {
   const scoped = { organizationScoped: true } as const
   return {
@@ -153,5 +171,14 @@ export const purchaseOrderApi = (send: ApiClient) => {
         method: "POST",
         path: PurchaseOrderPaths.close(id),
       }),
+    suggestions: (warehouseId: string, supplierId?: string) => {
+      const query = new URLSearchParams({ warehouseId })
+      if (supplierId) query.set("supplierId", supplierId)
+      return send<PurchaseSuggestion[]>({
+        ...scoped,
+        method: "GET",
+        path: `${PurchaseOrderPaths.suggestions}?${query}`,
+      })
+    },
   }
 }

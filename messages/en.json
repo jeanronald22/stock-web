@@ -2969,8 +2969,27 @@
       "closeDescription": "What is still to deliver will not come: the order is closed with what was received.",
       "placeDone": "Order placed.",
       "cancelDone": "Order cancelled.",
-      "closeDone": "Order closed."
+      "closeDone": "Order closed.",
+      "pdf": "PDF"
     },
-    "receiving": "Receiving order"
+    "receiving": "Receiving order",
+    "suggestions": {
+      "title": "{count, plural, one {# item to order for this warehouse} other {# items to order for this warehouse}}",
+      "hint": "At their threshold, counting what is already on order. Quantities go back up to the maximum stock, in whole packs.",
+      "add": "Add to the order"
+    },
+    "pdf": {
+      "title": "Purchase order",
+      "orderedOn": "Ordered on",
+      "item": "Item",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "amount": "Amount",
+      "summary": "{count, plural, one {# item} other {# items}} · Total {total}",
+      "note": "Note",
+      "orderedBy": "Ordered by",
+      "supplierAgreement": "Supplier approval",
+      "footer": "Purchase order issued on {date}"
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer"
 
+import { forPdf } from "@/lib/pdf/pdf-text"
 import { PDF_FONT as FONT } from "@/lib/pdf/pdf-fonts"
 import { DocumentFooter, Letterhead } from "@/lib/pdf/pdf-letterhead"
 import { PdfColors, PdfMetrics } from "@/lib/pdf/pdf-theme"
@@ -73,7 +74,8 @@ const styles = StyleSheet.create({
  * Bon au format A4, au nom de l'entreprise. Le pied de page se répète en bas de chaque page ; les
  * cases de signature restent ensemble, sur la dernière.
  */
-export function VoucherPdfDocument({ data }: { data: VoucherPdfData }) {
+export function VoucherPdfDocument({ data: raw }: { data: VoucherPdfData }) {
+  const data = forPdf(raw)
   return (
     <Document
       title={`${data.title} ${data.number}`}

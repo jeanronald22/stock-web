@@ -2969,8 +2969,27 @@
       "closeDescription": "Ce qui reste à livrer ne viendra pas : la commande est close avec ce qui a été reçu.",
       "placeDone": "Commande passée.",
       "cancelDone": "Commande annulée.",
-      "closeDone": "Commande soldée."
+      "closeDone": "Commande soldée.",
+      "pdf": "PDF"
     },
-    "receiving": "Réception de la commande"
+    "receiving": "Réception de la commande",
+    "suggestions": {
+      "title": "{count, plural, one {# article à commander dans ce dépôt} other {# articles à commander dans ce dépôt}}",
+      "hint": "Au seuil, ce qui est déjà commandé compris. La quantité remonte au stock maximum, en conditionnements entiers.",
+      "add": "Ajouter à la commande"
+    },
+    "pdf": {
+      "title": "Bon de commande",
+      "orderedOn": "Commandé le",
+      "item": "Article",
+      "quantity": "Quantité",
+      "unitPrice": "Prix unitaire",
+      "amount": "Montant",
+      "summary": "{count, plural, one {# article} other {# articles}} · Total {total}",
+      "note": "Note",
+      "orderedBy": "Commandé par",
+      "supplierAgreement": "Bon pour accord du fournisseur",
+      "footer": "Bon de commande émis le {date}"
+    }
   }
 }

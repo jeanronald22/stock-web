@@ -623,3 +623,11 @@ L'écran de connexion a été refait (thème Keycloak) : une colonne centrée, s
 - **Nouvelle commande** : fournisseur (ses articles d'abord, tout le catalogue d'un clic), dépôt de livraison, articles en quantité, unité (le conditionnement d'achat proposé d'office) et prix convenu, montant total. « Enregistrer et commander » ou « Enregistrer le brouillon ». Un brouillon se modifie ; passé, il se consulte.
 - **Fiche** : commandé, reçu et reste à livrer ligne par ligne, montants, réceptions liées, avertissement si le fournisseur a livré plus. Actions selon l'état et les droits : passer, modifier, annuler (confirmée), solder (confirmée), réceptionner.
 - **Réceptionner** ouvre la réception préremplie : dépôt et fournisseur de la commande, ce qui reste à livrer avec le prix convenu. Après validation, retour à la commande, son état à jour.
+
+## D55. Suggestions de réapprovisionnement et PDF du bon de commande (2026-11-24)
+
+Complète D54 (ADR-017).
+
+- **Suggestions** : dans une nouvelle commande, dès le dépôt choisi, un bandeau « N articles à commander dans ce dépôt » les ajoute en un geste. Retenus : les articles dont le disponible plus ce qui est déjà commandé (commandes passées, pas les brouillons) atteint le seuil ; ceux du fournisseur s'il est choisi. Quantité : jusqu'au stock maximum du dépôt, ou deux fois le seuil sans maximum, arrondie en conditionnements d'achat entiers ; prix : le dernier payé, pour qui voit les coûts.
+- **PDF du bon de commande**, à envoyer au fournisseur : même mise en page que les bons, au nom de l'entreprise ; article, quantité, prix unitaire, montant, total ; « Commandé par » et « Bon pour accord du fournisseur ». Pour qui gère les commandes, une fois passée.
+- **PDF : séparateur des milliers** : la police embarquée n'a pas l'espace fine des nombres en français, qui disparaissait (« 75000 FCFA », « 1270 m ») ; elle devient une espace insécable à l'entrée de chaque document (bons, fiche article, étiquettes).

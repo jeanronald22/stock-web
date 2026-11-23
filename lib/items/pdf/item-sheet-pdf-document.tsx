@@ -9,6 +9,7 @@ import {
   View,
 } from "@react-pdf/renderer"
 
+import { forPdf } from "@/lib/pdf/pdf-text"
 import { PDF_FONT as FONT } from "@/lib/pdf/pdf-fonts"
 import { DocumentFooter, Letterhead } from "@/lib/pdf/pdf-letterhead"
 import { PdfColors, PdfMetrics } from "@/lib/pdf/pdf-theme"
@@ -152,7 +153,12 @@ function StatePill({ state }: { state: SheetState }) {
  * Fiches d'articles au format A4, au nom de l'entreprise, une page par article (plus si ses dépôts
  * débordent) : photo et identification, disponibilité par dépôt, autres photos.
  */
-export function ItemSheetPdfDocument({ data }: { data: ItemSheetPdfData }) {
+export function ItemSheetPdfDocument({
+  data: raw,
+}: {
+  data: ItemSheetPdfData
+}) {
+  const data = forPdf(raw)
   const { labels } = data
   return (
     <Document
