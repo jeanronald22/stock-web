@@ -31,7 +31,14 @@ import { SearchScene } from "@/components/illustrations/search-scene"
 import { ValidatedScene } from "@/components/illustrations/validated-scene"
 import { useQuantityLabel } from "@/components/items/describe"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Switch } from "@/components/ui/switch"
 import {
   Select,
   SelectContent,
@@ -431,6 +438,7 @@ function VoucherEntryForm({
           }
         : null,
       originId: origin?.origin.id ?? previous?.origin?.id ?? "",
+      toInspect: false,
       lines: previous
         ? previous.lines.map((line) => ({
             ...newLine(line.item, type),
@@ -815,6 +823,29 @@ function VoucherEntryForm({
           )}
           {type === VoucherType.damage && (
             <DamagePhotosField files={photos} onChange={setPhotos} />
+          )}
+          {type === VoucherType.customerReturn && (
+            <Controller
+              control={form.control}
+              name="toInspect"
+              render={({ field }) => (
+                <Field orientation="horizontal">
+                  <FieldContent>
+                    <FieldLabel htmlFor="return-to-inspect">
+                      {t("vouchers.form.toInspect")}
+                    </FieldLabel>
+                    <FieldDescription>
+                      {t("vouchers.form.toInspectHint")}
+                    </FieldDescription>
+                  </FieldContent>
+                  <Switch
+                    id="return-to-inspect"
+                    checked={!!field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </Field>
+              )}
+            />
           )}
           <VoucherDetailsFields
             form={form}

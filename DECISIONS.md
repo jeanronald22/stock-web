@@ -605,3 +605,12 @@ L'écran de connexion a été refait (thème Keycloak) : une colonne centrée, s
 - **Lignes d'un bon** : l'article sur sa propre ligne, son nom en entier ; avant, il était coupé à quelques lettres dès qu'un champ s'ajoutait.
 - **Cartes du tableau de bord** : le lien suit le titre, la description prend toute la largeur.
 - **Titres** des écrans d'entrée (assistants, choix de l'entreprise, invitation) ramenés à l'échelle de la charte.
+
+## D53. Quarantaine des retours clients (2026-11-23)
+
+Écrans de la quarantaine (ADR-016, stock-api) : un retour client peut être mis de côté, hors du stock vendable, jusqu'à ce qu'un responsable le contrôle.
+
+- **Retour client** : un interrupteur « À contrôler avant remise en stock », éteint par défaut (le cas courant reste le retour direct en stock).
+- **Bandeau « N articles attendent un contrôle »** sur l'écran Stock et sur la fiche du retour, pour qui peut corriger le stock du dépôt, avec le lien vers l'écran de contrôle.
+- **Écran de contrôle** (`/bons/controle`) : ce qui attend, dépôt par dépôt ; pour chaque article, « Remettre en stock » (prérempli avec tout) et « Au rebut ». Ce qui n'est pas décidé reste de côté. Un bon « Contrôle » (CTL) garde chaque décision.
+- **Fiche d'un contrôle** : la décision de chaque ligne au-dessus de sa quantité.

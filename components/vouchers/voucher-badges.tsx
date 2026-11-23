@@ -7,6 +7,7 @@ import {
   ClipboardCheckIcon,
   PackageXIcon,
   Redo2Icon,
+  ScanSearchIcon,
   Undo2Icon,
   type LucideIcon,
 } from "lucide-react"
@@ -24,6 +25,7 @@ const TYPE_ICONS: Record<VoucherType, LucideIcon> = {
   [VoucherType.adjustment]: ClipboardCheckIcon,
   [VoucherType.customerReturn]: Undo2Icon,
   [VoucherType.supplierReturn]: Redo2Icon,
+  [VoucherType.inspection]: ScanSearchIcon,
 }
 
 const TYPE_BADGES: Record<
@@ -38,6 +40,7 @@ const TYPE_BADGES: Record<
   [VoucherType.adjustment]: "warning",
   [VoucherType.customerReturn]: "success",
   [VoucherType.supplierReturn]: "secondary",
+  [VoucherType.inspection]: "warning",
 }
 
 export function VoucherTypeBadge({ type }: { type: VoucherType }) {

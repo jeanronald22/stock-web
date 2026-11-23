@@ -42,6 +42,8 @@ export const voucherKeys = {
     [...stockKeys.all(organizationId), "levels", search, page, size] as const,
   itemStock: (organizationId: string | null, itemId: string) =>
     [...stockKeys.all(organizationId), "item-stock", itemId] as const,
+  heldStock: (organizationId: string | null, warehouseIds: string[]) =>
+    [...stockKeys.all(organizationId), "held", warehouseIds] as const,
   stockValue: (organizationId: string | null, warehouseIds: string[]) =>
     [...stockKeys.all(organizationId), "value", warehouseIds] as const,
 }
@@ -123,6 +125,17 @@ export function useItemStocks(itemIds: string[]) {
       queryFn: () => vouchers.itemStock(itemId),
       enabled: !!organizationId,
     })),
+  })
+}
+
+/** Ce qui attend un contrôle dans les dépôts filtrés (vides : tous ceux du rôle), ADR-016. */
+export function useHeldStock(warehouseIds: string[] = [], enabled = true) {
+  const { vouchers } = useApi()
+  const organizationId = useOrganizationId()
+  return useQuery({
+    queryKey: voucherKeys.heldStock(organizationId, warehouseIds),
+    queryFn: () => vouchers.heldStock(warehouseIds),
+    enabled: enabled && !!organizationId,
   })
 }
 

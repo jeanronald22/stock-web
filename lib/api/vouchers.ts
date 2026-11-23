@@ -22,6 +22,8 @@ export const VoucherPaths = {
   itemStock: (itemId: string) => `/v1/stock/items/${itemId}`,
   /** Valeur du stock au coût moyen (ADR-015). */
   stockValue: "/v1/stock/value",
+  /** Ce qui attend un contrôle (ADR-016). */
+  heldStock: "/v1/stock/held",
 } as const
 
 export const VoucherQueryParams = {
@@ -63,6 +65,7 @@ export const voucherTypes = [
   "ADJUSTMENT",
   "CUSTOMER_RETURN",
   "SUPPLIER_RETURN",
+  "INSPECTION",
 ] as const
 export type VoucherType = (typeof voucherTypes)[number]
 export const VoucherType = {
@@ -74,7 +77,16 @@ export const VoucherType = {
   adjustment: "ADJUSTMENT",
   customerReturn: "CUSTOMER_RETURN",
   supplierReturn: "SUPPLIER_RETURN",
+  /** Contrôle de ce qui est mis de côté (ADR-016) : remise en stock ou rebut, ligne par ligne. */
+  inspection: "INSPECTION",
 } as const satisfies Record<string, VoucherType>
+
+/** Décision d'une ligne de contrôle (stock-api, InspectionDecision). */
+export type InspectionDecision = "RESTOCK" | "SCRAP"
+export const InspectionDecision = {
+  restock: "RESTOCK",
+  scrap: "SCRAP",
+} as const satisfies Record<string, InspectionDecision>
 
 /** Retour (D31) : le type du bon dont il peut partir (une sortie, une réception). */
 export const returnOrigins = {
@@ -144,15 +156,28 @@ export function entryDirectionOf(type: VoucherType): EntryDirection {
 /** Mouvement signé d'une ligne, en unité de base : l'ajustement va du théorique au compté. */
 export function movementOf(
   type: VoucherType,
-  line: Pick<VoucherLine, "quantity" | "expectedQuantity">
+  line: Pick<VoucherLine, "quantity" | "expectedQuantity"> & {
+    decision?: InspectionDecision | null
+  }
 ): number {
   if (type === VoucherType.adjustment)
     return line.quantity - (line.expectedQuantity ?? 0)
+  // Contrôle : ce qui est remis en stock entre dans le disponible ; le rebut sort du stock.
+  if (type === VoucherType.inspection)
+    return line.decision === InspectionDecision.scrap
+      ? -line.quantity
+      : line.quantity
   return incomingTypes.has(type) ? line.quantity : -line.quantity
 }
 
-/** Bons saisis dans l'écran de saisie ; la réception d'un transfert part de l'envoi. */
-export type EntryType = Exclude<VoucherType, typeof VoucherType.transferIn>
+/**
+ * Bons saisis dans l'écran de saisie ; la réception d'un transfert part de l'envoi, le contrôle de
+ * ce qui est mis de côté (écran de contrôle).
+ */
+export type EntryType = Exclude<
+  VoucherType,
+  typeof VoucherType.transferIn | typeof VoucherType.inspection
+>
 
 /** État d'un envoi de transfert, déduit de sa réception (stock-api, TransferState). */
 export type TransferState = "IN_TRANSIT" | "RECEIVED"
@@ -219,6 +244,8 @@ export type VoucherLine = {
   location: LocationRef | null
   /** Réception : prix saisi par unité de base, pour qui voit les coûts (ADR-015). */
   unitCost?: number | null
+  /** Bon de contrôle : remise en stock ou rebut (ADR-016). */
+  decision?: InspectionDecision | null
 }
 
 export type Voucher = Omit<VoucherSummary, "lineCount"> & {
@@ -242,6 +269,8 @@ export type Voucher = Omit<VoucherSummary, "lineCount"> & {
   /** Bon issu d'une demande (D33) : qui l'a préparé ; createdByName l'a validé. */
   preparedByName: string | null
   preparedByPhotoUrl: string | null
+  /** Retour client mis de côté pour contrôle (ADR-016) ; absent d'un bon gardé hors ligne avant. */
+  toInspect?: boolean
 }
 
 export type VoucherLineInput = {
@@ -258,6 +287,8 @@ export type VoucherLineInput = {
   expiresOn?: string
   /** Réception : prix d'une unité saisie (un carton si packagingName), facultatif (ADR-015). */
   unitCost?: number
+  /** Bon de contrôle : remise en stock ou rebut (ADR-016). */
+  decision?: InspectionDecision
 }
 
 export type VoucherInput = {
@@ -277,6 +308,8 @@ export type VoucherInput = {
   destinationWarehouseId?: string
   /** Casse et ajustement : le motif. */
   reason?: VoucherReason
+  /** Retour client mis de côté pour contrôle (ADR-016). */
+  toInspect?: boolean
   lines: VoucherLineInput[]
 }
 
@@ -348,8 +381,19 @@ export type StockRow = {
 }
 export type WarehouseStock = {
   warehouse: WarehouseRef
+  /** Disponible. */
   quantity: number
   batches: BatchQuantity[]
+  /** Mis de côté pour contrôle (ADR-016), hors du disponible ; absent d'une copie hors ligne. */
+  held?: number
+}
+
+/** Ce qui attend un contrôle dans un dépôt, article et lot (ADR-016). */
+export type HeldStock = {
+  item: Item
+  warehouse: WarehouseRef
+  batch: string | null
+  quantity: number
 }
 /**
  * Valorisation d'un article (ADR-015), pour qui voit les coûts. Coûts par unité de base ;
@@ -479,6 +523,14 @@ export const voucherApi = (send: ApiClient) => {
         ...scoped,
         method: "GET",
         path: VoucherPaths.itemStock(itemId),
+      }),
+    heldStock: (warehouseIds: string[]) =>
+      send<HeldStock[]>({
+        ...scoped,
+        method: "GET",
+        path:
+          VoucherPaths.heldStock +
+          query({ [VoucherQueryParams.warehouseId]: warehouseIds }),
       }),
     stockValue: (warehouseIds: string[]) =>
       send<StockValue>({

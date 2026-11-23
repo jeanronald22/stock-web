@@ -41,7 +41,8 @@
     "settingsCompany": "Paramètres · Entreprise",
     "settingsAlerts": "Paramètres · Alertes",
     "settingsRules": "Paramètres · Règles de travail",
-    "profile": "Mon profil"
+    "profile": "Mon profil",
+    "inspection": "Contrôle des retours"
   },
   "common": {
     "retry": "Réessayer",
@@ -851,7 +852,8 @@
       "DAMAGE": "Casse",
       "ADJUSTMENT": "Ajustement",
       "CUSTOMER_RETURN": "Retour client",
-      "SUPPLIER_RETURN": "Retour fournisseur"
+      "SUPPLIER_RETURN": "Retour fournisseur",
+      "INSPECTION": "Contrôle"
     },
     "empty": {
       "title": "Aucun bon pour l’instant",
@@ -976,7 +978,9 @@
       "unitCost": "Prix d’achat",
       "unitCostPer": "{currency} / {unit}",
       "lineTotal": "Total {amount}",
-      "unitCostOptional": "Facultatif"
+      "unitCostOptional": "Facultatif",
+      "toInspect": "À contrôler avant remise en stock",
+      "toInspectHint": "La marchandise reste de côté, hors du stock vendable, jusqu’à ce qu’un responsable la contrôle."
     },
     "entry": {
       "see": "Voir le bon",
@@ -1044,7 +1048,8 @@
         "DAMAGE": "Bon de casse",
         "ADJUSTMENT": "Bon d’ajustement",
         "CUSTOMER_RETURN": "Bon de retour client",
-        "SUPPLIER_RETURN": "Bon de retour fournisseur"
+        "SUPPLIER_RETURN": "Bon de retour fournisseur",
+        "INSPECTION": "Bon de contrôle"
       },
       "receivedOf": "Reçu : {received} sur {expected}",
       "countedOf": "Compté : {counted} (théorique {book})",
@@ -1212,6 +1217,30 @@
       "transfer": {
         "gaps": "{count, plural, one {# ligne n’est pas arrivée en entier :} other {# lignes ne sont pas arrivées en entier :}}",
         "gap": "{name} : reçu {received}, envoyé {announced}"
+      }
+    },
+    "inspection": {
+      "title": "Contrôle des retours",
+      "description": "Ce qui revient vendable retourne dans le stock ; le reste part au rebut.",
+      "held": "{quantity} à contrôler",
+      "restock": "Remettre en stock",
+      "scrap": "Au rebut",
+      "exceedsHeld": "Pas plus que les {quantity} mises de côté.",
+      "notePlaceholder": "Emballage abîmé, pièce défectueuse…",
+      "nothing": "Indiquez au moins une quantité à remettre en stock ou à mettre au rebut.",
+      "submit": "Valider le contrôle",
+      "done": "Contrôle {number} validé.",
+      "empty": {
+        "title": "Rien à contrôler",
+        "description": "Les retours clients mis de côté apparaîtront ici, en attendant votre décision."
+      },
+      "banner": "{count, plural, one {# article attend un contrôle} other {# articles attendent un contrôle}}",
+      "bannerHint": "Retours clients mis de côté, hors du stock vendable.",
+      "open": "Contrôler",
+      "pending": "À contrôler",
+      "decisions": {
+        "RESTOCK": "Remis en stock",
+        "SCRAP": "Au rebut"
       }
     }
   },

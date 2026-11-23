@@ -89,6 +89,9 @@ export function voucherFormSchema(
       } | null>(),
       // Retour : le bon dont il part, vide pour un retour libre.
       originId: z.string(),
+      // Retour client : mis de côté pour contrôle avant de revenir dans le disponible (ADR-016).
+      // Absent d'une saisie gardée hors ligne avant son ajout.
+      toInspect: z.boolean().optional(),
       lines: z
         .array(
           z.object({
@@ -334,6 +337,10 @@ export function toVoucherInput(
     reason: correctionTypes.has(type)
       ? (values.reason as VoucherReason)
       : undefined,
+    toInspect:
+      type === VoucherType.customerReturn && values.toInspect
+        ? true
+        : undefined,
     lines: values.lines.map((line) => ({
       itemId: line.itemId,
       quantity: parseQuantity(line.quantity) ?? 0,
