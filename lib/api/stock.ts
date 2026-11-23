@@ -225,6 +225,7 @@ export type StockPermission =
   | "MANAGE_ALERT_RULES"
   | "RECEIVE_ALERTS"
   | "VIEW_COSTS"
+  | "MANAGE_PURCHASES"
 export const StockPermission = {
   view: "VIEW",
   recordMovements: "RECORD_MOVEMENTS",
@@ -240,6 +241,8 @@ export const StockPermission = {
   receiveAlerts: "RECEIVE_ALERTS",
   /** Prix d'achat, coût moyen et valeur du stock (ADR-015). */
   viewCosts: "VIEW_COSTS",
+  /** Créer, passer, annuler et solder les bons de commande (ADR-017). */
+  managePurchases: "MANAGE_PURCHASES",
 } as const satisfies Record<string, StockPermission>
 
 /** Accès Stock de la personne connectée ; role null : aucun accès à Stock. */

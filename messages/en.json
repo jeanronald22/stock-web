@@ -42,7 +42,11 @@
     "settingsAlerts": "Settings · Alerts",
     "settingsRules": "Settings · Work rules",
     "profile": "My profile",
-    "inspection": "Returns inspection"
+    "inspection": "Returns inspection",
+    "purchaseOrders": "Orders",
+    "newPurchaseOrder": "New order",
+    "purchaseOrder": "Purchase order",
+    "editPurchaseOrder": "Edit order"
   },
   "common": {
     "retry": "Try again",
@@ -299,7 +303,8 @@
       "administration": "Administration"
     },
     "contacts": "Contacts",
-    "settings": "Settings"
+    "settings": "Settings",
+    "purchaseOrders": "Orders"
   },
   "workspace": {
     "toggleSidebar": "Show or hide the menu",
@@ -2872,5 +2877,100 @@
   "pdf": {
     "credit": "Made with Kreskala",
     "phone": "Tel. {phone}"
+  },
+  "purchaseOrders": {
+    "title": "Orders",
+    "description": "What you order from your suppliers, until delivery.",
+    "new": "New order",
+    "lineCount": "{count, plural, one {# item} other {# items}}",
+    "tabs": {
+      "toReceive": "To receive",
+      "drafts": "Drafts",
+      "done": "Done",
+      "all": "All"
+    },
+    "columns": {
+      "number": "Number",
+      "supplier": "Supplier",
+      "warehouse": "Delivery",
+      "expectedOn": "Expected on",
+      "total": "Amount",
+      "status": "Status"
+    },
+    "statuses": {
+      "DRAFT": "Draft",
+      "ORDERED": "Ordered",
+      "PARTIALLY_RECEIVED": "Partly received",
+      "RECEIVED": "Received",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "empty": {
+      "toReceive": {
+        "title": "No delivery expected",
+        "description": "Orders placed with your suppliers show up here until they are received."
+      },
+      "drafts": {
+        "title": "No drafts",
+        "description": "Prepare an order at your own pace, then place it when it is ready."
+      },
+      "done": {
+        "title": "Nothing finished yet",
+        "description": "Received, closed or cancelled orders are kept here."
+      },
+      "all": {
+        "title": "No orders",
+        "description": "Order from your suppliers, then receive the delivery in one step."
+      }
+    },
+    "unavailable": {
+      "title": "Orders are coming soon",
+      "description": "This feature is not yet available to your business."
+    },
+    "notFound": {
+      "title": "Order not found",
+      "description": "It does not exist, or it concerns a warehouse not assigned to you."
+    },
+    "notEditable": {
+      "title": "This order can no longer be edited",
+      "description": "Only a draft can be edited. A placed order is received, cancelled or closed."
+    },
+    "form": {
+      "newTitle": "New order",
+      "description": "The items to order, their quantity and agreed price.",
+      "supplier": "Supplier",
+      "warehouse": "Delivery warehouse",
+      "expectedOn": "Expected delivery",
+      "notePlaceholder": "Terms, delivery contact…",
+      "total": "Order amount",
+      "saveAndPlace": "Save and place order",
+      "saveDraft": "Save draft",
+      "linesRequired": "Add at least one item.",
+      "saved": "Draft {number} saved.",
+      "placed": "Order {number} placed."
+    },
+    "detail": {
+      "createdBy": "Prepared by {name} on {date}",
+      "ordered": "Ordered",
+      "received": "Received",
+      "remaining": "Still to deliver",
+      "receipts": "Receipts",
+      "overReceived": "The supplier delivered more than ordered on at least one line."
+    },
+    "actions": {
+      "receive": "Receive",
+      "place": "Place order",
+      "edit": "Edit",
+      "cancel": "Cancel order",
+      "cancelTitle": "Cancel this order?",
+      "cancelDescription": "It stays in the history, marked cancelled. Nothing has been received yet.",
+      "close": "Close",
+      "closeTitle": "Close this order?",
+      "closeDescription": "What is still to deliver will not come: the order is closed with what was received.",
+      "placeDone": "Order placed.",
+      "cancelDone": "Order cancelled.",
+      "closeDone": "Order closed."
+    },
+    "receiving": "Receiving order"
   }
 }

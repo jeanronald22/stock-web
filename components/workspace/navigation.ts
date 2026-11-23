@@ -5,11 +5,13 @@ import {
   LayersIcon,
   ReceiptTextIcon,
   SettingsIcon,
+  ShoppingCartIcon,
   UsersIcon,
   WarehouseIcon,
   type LucideIcon,
 } from "lucide-react"
 
+import type { Feature } from "@/lib/features/use-feature"
 import { Routes } from "@/lib/routes"
 
 export type NavigationEntry = {
@@ -20,6 +22,7 @@ export type NavigationEntry = {
     | "home"
     | "stock"
     | "vouchers"
+    | "purchaseOrders"
     | "items"
     | "contacts"
     | "warehouses"
@@ -30,6 +33,8 @@ export type NavigationEntry = {
   alsoActiveOn?: readonly string[]
   /** Réservé au propriétaire et aux administrateurs (DECISIONS.md, D25). */
   teamManagersOnly?: boolean
+  /** Affichée seulement si la fonctionnalité est ouverte à l'entreprise. */
+  feature?: Feature
 }
 
 /** Compartiments du menu, dans l'ordre d'affichage ; la vue d'ensemble n'a pas de titre. */
@@ -85,6 +90,13 @@ export const workspaceNavigation: readonly NavigationEntry[] = [
     icon: ReceiptTextIcon,
     label: "vouchers",
     section: "operations",
+  },
+  {
+    href: Routes.purchaseOrders,
+    icon: ShoppingCartIcon,
+    label: "purchaseOrders",
+    section: "operations",
+    feature: "PURCHASE_ORDERS",
   },
   { href: Routes.items, icon: BoxesIcon, label: "items", section: "catalog" },
   {

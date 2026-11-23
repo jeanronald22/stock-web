@@ -289,6 +289,8 @@ export type VoucherLineInput = {
   unitCost?: number
   /** Bon de contrôle : remise en stock ou rebut (ADR-016). */
   decision?: InspectionDecision
+  /** Réception d'une commande : la position de la ligne commandée (ADR-017). */
+  purchaseOrderLine?: number
 }
 
 export type VoucherInput = {
@@ -310,6 +312,8 @@ export type VoucherInput = {
   reason?: VoucherReason
   /** Retour client mis de côté pour contrôle (ADR-016). */
   toInspect?: boolean
+  /** Réception : le bon de commande qu'elle livre (ADR-017). */
+  purchaseOrderId?: string
   lines: VoucherLineInput[]
 }
 

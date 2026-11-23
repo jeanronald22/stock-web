@@ -62,6 +62,11 @@ export const Routes = {
   transferReceipt: "/bons/receptionner",
   /** Contrôle de ce qui est mis de côté (ADR-016) : remise en stock ou rebut. */
   inspection: "/bons/controle",
+  /** Bons de commande fournisseur (ADR-017), derrière la fonctionnalité PURCHASE_ORDERS. */
+  purchaseOrders: "/commandes",
+  newPurchaseOrder: "/commandes/nouvelle",
+  purchaseOrderRecord: "/commandes/fiche",
+  purchaseOrderEdit: "/commandes/modifier",
   supplierRecord: "/fournisseurs/fiche",
   customerRecord: "/clients/fiche",
   requestRecord: "/bons/demandes/fiche",
@@ -89,6 +94,8 @@ export const RecordRoutes = {
   customer: (id: string) => withId(Routes.customerRecord, id),
   customerEdit: (id: string) => `${Routes.customers}/${id}/modifier`,
   request: (id: string) => withId(Routes.requestRecord, id),
+  purchaseOrder: (id: string) => withId(Routes.purchaseOrderRecord, id),
+  purchaseOrderEdit: (id: string) => withId(Routes.purchaseOrderEdit, id),
   /** Inventaire d'un dépôt (D32), ouvert depuis « Stock ». */
   inventory: (id: string) => `${Routes.stock}/inventaires/${id}`,
   member: (userId: string) => `${Routes.team}/${userId}`,
@@ -112,6 +119,8 @@ export const EntryQueryParams = {
   warehouse: "depot",
   supplier: "fournisseur",
   customer: "client",
+  /** Réception d'un bon de commande (ADR-017) : ce qui reste à livrer est prérempli. */
+  purchaseOrder: "commande",
 } as const
 
 /** Liste « À envoyer » (D39) sur l'écran des bons : l'en-tête y mène. */

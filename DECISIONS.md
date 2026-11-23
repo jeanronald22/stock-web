@@ -614,3 +614,12 @@ L'écran de connexion a été refait (thème Keycloak) : une colonne centrée, s
 - **Bandeau « N articles attendent un contrôle »** sur l'écran Stock et sur la fiche du retour, pour qui peut corriger le stock du dépôt, avec le lien vers l'écran de contrôle.
 - **Écran de contrôle** (`/bons/controle`) : ce qui attend, dépôt par dépôt ; pour chaque article, « Remettre en stock » (prérempli avec tout) et « Au rebut ». Ce qui n'est pas décidé reste de côté. Un bon « Contrôle » (CTL) garde chaque décision.
 - **Fiche d'un contrôle** : la décision de chaque ligne au-dessus de sa quantité.
+
+## D54. Bons de commande fournisseur (2026-11-24)
+
+Écrans des bons de commande (ADR-017, stock-api), ouverts entreprise par entreprise par la fonctionnalité `PURCHASE_ORDERS` : l'entrée « Commandes » du menu n'apparaît que si elle est ouverte ; ailleurs, les adresses le disent.
+
+- **Liste** (`/commandes`) : onglets « À recevoir » (par défaut), « Brouillons », « Terminées », « Toutes » ; numéro, fournisseur, dépôt de livraison, date attendue, montant (pour qui voit les coûts), état. Sur téléphone, l'état passe sous le fournisseur.
+- **Nouvelle commande** : fournisseur (ses articles d'abord, tout le catalogue d'un clic), dépôt de livraison, articles en quantité, unité (le conditionnement d'achat proposé d'office) et prix convenu, montant total. « Enregistrer et commander » ou « Enregistrer le brouillon ». Un brouillon se modifie ; passé, il se consulte.
+- **Fiche** : commandé, reçu et reste à livrer ligne par ligne, montants, réceptions liées, avertissement si le fournisseur a livré plus. Actions selon l'état et les droits : passer, modifier, annuler (confirmée), solder (confirmée), réceptionner.
+- **Réceptionner** ouvre la réception préremplie : dépôt et fournisseur de la commande, ce qui reste à livrer avec le prix convenu. Après validation, retour à la commande, son état à jour.

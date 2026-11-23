@@ -92,6 +92,8 @@ export function voucherFormSchema(
       // Retour client : mis de côté pour contrôle avant de revenir dans le disponible (ADR-016).
       // Absent d'une saisie gardée hors ligne avant son ajout.
       toInspect: z.boolean().optional(),
+      // Réception d'une commande (ADR-017) ; vide sinon.
+      purchaseOrderId: z.string().optional(),
       lines: z
         .array(
           z.object({
@@ -113,6 +115,8 @@ export function voucherFormSchema(
             // Réception : prix d'une unité saisie (un carton si l'unité est un carton), vide si non
             // saisi (ADR-015). Absent d'une saisie gardée hors ligne avant son ajout.
             unitCost: z.string().optional(),
+            // Réception d'une commande : la position de la ligne commandée qu'elle livre.
+            purchaseOrderLine: z.number().nullable().optional(),
           })
         )
         .min(1, messages.linesRequired)
@@ -341,6 +345,10 @@ export function toVoucherInput(
       type === VoucherType.customerReturn && values.toInspect
         ? true
         : undefined,
+    purchaseOrderId:
+      type === VoucherType.receipt && values.purchaseOrderId
+        ? values.purchaseOrderId
+        : undefined,
     lines: values.lines.map((line) => ({
       itemId: line.itemId,
       quantity: parseQuantity(line.quantity) ?? 0,
@@ -350,6 +358,11 @@ export function toVoucherInput(
         type === VoucherType.receipt && line.expected.trim()
           ? (parseQuantity(line.expected) ?? undefined)
           : undefined,
+      ...(type === VoucherType.receipt &&
+      values.purchaseOrderId &&
+      line.purchaseOrderLine != null
+        ? { purchaseOrderLine: line.purchaseOrderLine }
+        : {}),
       ...(type === VoucherType.receipt && line.unitCost?.trim()
         ? { unitCost: parseQuantity(line.unitCost) ?? undefined }
         : {}),
