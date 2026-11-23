@@ -221,6 +221,10 @@ export type StockPermission =
   | "MANAGE_CATALOG"
   | "MANAGE_WAREHOUSES"
   | "MANAGE_LOCATIONS"
+  | "BACKDATE_BEYOND_LIMIT"
+  | "MANAGE_ALERT_RULES"
+  | "RECEIVE_ALERTS"
+  | "VIEW_COSTS"
 export const StockPermission = {
   view: "VIEW",
   recordMovements: "RECORD_MOVEMENTS",
@@ -230,6 +234,12 @@ export const StockPermission = {
   manageWarehouses: "MANAGE_WAREHOUSES",
   /** Emplacements de ses dépôts et place des articles (D37). */
   manageLocations: "MANAGE_LOCATIONS",
+  /** Dater un bon au-delà de la limite de l'entreprise (D50). */
+  backdateBeyondLimit: "BACKDATE_BEYOND_LIMIT",
+  manageAlertRules: "MANAGE_ALERT_RULES",
+  receiveAlerts: "RECEIVE_ALERTS",
+  /** Prix d'achat, coût moyen et valeur du stock (ADR-015). */
+  viewCosts: "VIEW_COSTS",
 } as const satisfies Record<string, StockPermission>
 
 /** Accès Stock de la personne connectée ; role null : aucun accès à Stock. */

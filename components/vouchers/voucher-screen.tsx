@@ -40,6 +40,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -59,12 +60,14 @@ import {
   type Voucher,
   type VoucherRef,
 } from "@/lib/api/vouchers"
+import { useMoney } from "@/lib/money/use-money"
 import {
   EntryQueryParams,
   LabelQueryParams,
   RecordRoutes,
   Routes,
 } from "@/lib/routes"
+import { cn } from "@/lib/utils"
 
 import { useVoucherPdf } from "./use-voucher-pdf"
 import { VoucherPhotos } from "./voucher-photos"
@@ -79,6 +82,7 @@ export function VoucherScreen() {
   const t = useTranslations()
   const format = useFormatter()
   const quantityLabel = useQuantityLabel()
+  const { money } = useMoney()
   const batchLabel = useBatchLabel()
   const id = useRecordId()
   const voucher = useVoucher(id)
@@ -182,6 +186,11 @@ export function VoucherScreen() {
   // Une colonne sans rien sur aucune ligne (pas de lot, saisie en unité de base) n'est pas montrée.
   const showBatch = data.lines.some((line) => line.batch)
   const showEntered = data.lines.some((line) => line.packagingName)
+  // Prix d'achat, montrés à qui voit les coûts : l'API ne les envoie qu'à lui (ADR-015).
+  const showCosts = data.lines.some((line) => line.unitCost != null)
+  const amountOf = (line: (typeof data.lines)[number]) =>
+    line.unitCost != null ? line.unitCost * line.quantity : null
+  const total = data.lines.reduce((sum, line) => sum + (amountOf(line) ?? 0), 0)
   const returnType = returnTypeOf(data.type)
   const canReturn =
     !!returnType &&
@@ -299,9 +308,16 @@ export function VoucherScreen() {
                   {t("vouchers.detail.entered")}
                 </TableHead>
               )}
-              <TableHead className="pr-4 text-right">
+              <TableHead
+                className={showCosts ? "text-right" : "pr-4 text-right"}
+              >
                 {t("vouchers.detail.quantity")}
               </TableHead>
+              {showCosts && (
+                <TableHead className="pr-4 text-right">
+                  {t("vouchers.detail.amount")}
+                </TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -355,7 +371,12 @@ export function VoucherScreen() {
                     )}
                   </TableCell>
                 )}
-                <TableCell className="pr-4 text-right num font-semibold">
+                <TableCell
+                  className={cn(
+                    "text-right num font-semibold",
+                    !showCosts && "pr-4"
+                  )}
+                >
                   <MovementLabel
                     movement={movementOf(data.type, line)}
                     format={(quantity) =>
@@ -391,9 +412,48 @@ export function VoucherScreen() {
                       )
                     ))}
                 </TableCell>
+                {showCosts && (
+                  <TableCell className="pr-4 text-right num">
+                    {line.unitCost != null ? (
+                      <>
+                        <span className="font-semibold">
+                          {money(amountOf(line)!)}
+                        </span>
+                        <p className="text-xs text-muted-foreground">
+                          {t("vouchers.detail.unitPrice", {
+                            price: money(
+                              (line.unitCost * line.quantity) /
+                                line.enteredQuantity
+                            ),
+                            unit:
+                              line.packagingName ??
+                              t(`units.${line.baseUnit}.label`),
+                          })}
+                        </p>
+                      </>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>
+          {showCosts && (
+            <TableFooter className="bg-muted/40">
+              <TableRow className="hover:bg-transparent">
+                <TableCell
+                  colSpan={2 + (showBatch ? 1 : 0) + (showEntered ? 1 : 0)}
+                  className="pl-4 font-medium"
+                >
+                  {t("vouchers.detail.total")}
+                </TableCell>
+                <TableCell className="pr-4 text-right num font-semibold">
+                  {money(total)}
+                </TableCell>
+              </TableRow>
+            </TableFooter>
+          )}
         </Table>
       </div>
 

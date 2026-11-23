@@ -58,7 +58,7 @@ export function LegalDocument({
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <h1 className="mt-6 text-[1.75rem] leading-tight font-semibold tracking-[-0.022em] text-balance sm:text-[2rem]">
           {content.title}
         </h1>
         <p className="mt-3 font-mono text-xs tracking-wide text-muted-foreground uppercase">

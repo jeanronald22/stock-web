@@ -43,6 +43,7 @@ import {
 } from "./board-charts"
 import { BoardDomain, BoardDomainChips, useBoardDomains } from "./board-domains"
 import { BoardMasonry } from "./board-masonry"
+import { StockValueCard } from "./stock-value-card"
 import { Dormant, ItemFocus, RunningOut, TopIssued } from "./board-items"
 import {
   CustomersCard,
@@ -110,6 +111,8 @@ export function ManagerBoard() {
           onItem={report.setItem}
         />
       </div>
+
+      <StockValueCard warehouseIds={report.warehouseIds} />
 
       {analysis.isError ? (
         // Une période de plus d'un an est refusée par l'API : son message le dit.

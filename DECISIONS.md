@@ -592,3 +592,16 @@ L'écran de connexion a été refait (thème Keycloak) : une colonne centrée, s
 - **Règles écrites** dans [`docs/charte-interface.md`](docs/charte-interface.md) : principes, échelle typographique (graisses 400 à 600, jamais 700), grille de 4 px, contrôles (36 px sur ordinateur, 44 px sur téléphone, rayon 10 px), couleurs, mouvement, textes, vérification avant livraison.
 - **Complète D12 et D40** : la marque ne change pas (vert #007A55, neutres purs, Inter, Geist Mono). Le rayon passe de 0,45 rem à 10 px pour les contrôles.
 - **Application progressive** : socle (jetons, composants de base) d'abord, puis écran par écran, chacun vérifié en clair, en sombre et sur téléphone.
+
+## D52. Prix d'achat et valeur du stock à l'écran (2026-11-23)
+
+Écrans de la valorisation au coût moyen pondéré (ADR-015, stock-api), et corrections relevées en passant tous les écrans en revue pour la prise en main (D51).
+
+- **Réception** : un « Prix d'achat » sous chaque ligne, facultatif, dans l'unité choisie (« FCFA / Carton »), avec le total de la ligne. Pour qui voit les coûts (`VIEW_COSTS` : gérant, manager), il est prérempli avec le dernier prix connu ; changer d'unité convertit le prix (1 500 la pièce → 18 000 le carton de 12). Un magasinier le laisse vide ou recopie celui du bon de livraison.
+- **Fiche d'un bon** : le montant de chaque ligne, son prix unitaire et le total, pour qui voit les coûts.
+- **Fiche article** : sa valeur et son coût moyen dans les informations clés ; « Compté en », déjà dans la fiche technique, n'y est plus répété.
+- **Tableau de bord** : la valeur du stock des dépôts filtrés, et le nombre d'articles encore sans prix, avec ce qu'il faut faire.
+- **Devise** : celle du pays de l'entreprise (`currency` de `GET /v1/me`), jamais écrite en dur.
+- **Lignes d'un bon** : l'article sur sa propre ligne, son nom en entier ; avant, il était coupé à quelques lettres dès qu'un champ s'ajoutait.
+- **Cartes du tableau de bord** : le lien suit le titre, la description prend toute la largeur.
+- **Titres** des écrans d'entrée (assistants, choix de l'entreprise, invitation) ramenés à l'échelle de la charte.

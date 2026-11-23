@@ -50,7 +50,7 @@ export function PageHeader({
           </div>
           {description && (
             // Une adresse e-mail sous un nom ne se coupe pas d'elle-même : elle passe à la ligne où il faut.
-            <p className="mt-1.5 text-sm wrap-anywhere text-pretty text-muted-foreground">
+            <p className="mt-1.5 text-sm text-pretty wrap-anywhere text-muted-foreground">
               {description}
             </p>
           )}

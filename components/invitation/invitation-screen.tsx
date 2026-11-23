@@ -99,7 +99,7 @@ export function InvitationScreen({ token }: { token: string }) {
               <InvitationScene />
             </div>
             <p className="text-sm font-semibold text-primary">{t("eyebrow")}</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <h1 className="mt-2 text-[1.625rem] leading-tight font-semibold tracking-[-0.022em] text-balance sm:text-[1.75rem]">
               {invitation.inviterName
                 ? t("title", {
                     inviter: invitation.inviterName,

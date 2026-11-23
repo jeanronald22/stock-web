@@ -192,23 +192,24 @@ export function BoardCard({
     <div
       className={cn("flex flex-col rounded-2xl border p-4 sm:p-5", className)}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="font-semibold">{title}</h3>
-          {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
-          )}
-        </div>
+      {/* Le lien suit le titre ; la description prend toute la largeur, sans se tasser à côté. */}
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="font-semibold tracking-[-0.01em]">{title}</h3>
         {link && (
           <Link
             href={link.href}
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             {link.label}
-            <ArrowRightIcon className="size-4" aria-hidden />
+            <ArrowRightIcon className="size-4 self-center" aria-hidden />
           </Link>
         )}
       </div>
+      {description && (
+        <p className="mt-0.5 text-sm text-pretty text-muted-foreground">
+          {description}
+        </p>
+      )}
       <div className="mt-4 flex-1">{children}</div>
     </div>
   )

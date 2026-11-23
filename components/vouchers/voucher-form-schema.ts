@@ -107,6 +107,9 @@ export function voucherFormSchema(
             shade: text(VoucherLimits.batchTrait),
             caliber: text(VoucherLimits.batchTrait),
             expiresOn: z.string(),
+            // Réception : prix d'une unité saisie (un carton si l'unité est un carton), vide si non
+            // saisi (ADR-015). Absent d'une saisie gardée hors ligne avant son ajout.
+            unitCost: z.string().optional(),
           })
         )
         .min(1, messages.linesRequired)
@@ -168,7 +171,7 @@ export function voucherFormSchema(
       }
       values.lines.forEach((line, index) => {
         const issue = (
-          field: "quantity" | "batch" | "expected",
+          field: "quantity" | "batch" | "expected" | "unitCost",
           message: string
         ) =>
           context.addIssue({
@@ -199,6 +202,8 @@ export function voucherFormSchema(
         }
         if (line.item.batchTracking && !line.batch.trim())
           issue("batch", messages.batchRequired)
+        if (line.unitCost?.trim() && parseQuantity(line.unitCost) === null)
+          issue("unitCost", unreadable(line.unitCost))
       })
     })
 }
@@ -263,7 +268,29 @@ export function newLine(
     shade: "",
     caliber: "",
     expiresOn: "",
+    unitCost: "",
   }
+}
+
+/**
+ * Prix d'une unité saisie, d'un conditionnement à l'autre : 18 000 le carton de 12 donne 1 500 la
+ * pièce. Vide ou illisible : rendu tel quel.
+ */
+export function convertUnitCost(
+  item: Pick<Item, "packagings">,
+  cost: string,
+  from: string,
+  to: string
+): string {
+  const value = parseQuantity(cost)
+  if (!cost.trim() || value === null || from === to) return cost
+  const perBase = value / baseQuantity(item, 1, from)
+  return formatCost(perBase * baseQuantity(item, 1, to))
+}
+
+/** Prix écrit pour un champ : sans décimales inutiles, 2 au plus. */
+export function formatCost(value: number): string {
+  return String(Math.round(value * 100) / 100)
 }
 
 /** Date du jour au dépôt, au format des champs de date (AAAA-MM-JJ). */
@@ -316,6 +343,9 @@ export function toVoucherInput(
         type === VoucherType.receipt && line.expected.trim()
           ? (parseQuantity(line.expected) ?? undefined)
           : undefined,
+      ...(type === VoucherType.receipt && line.unitCost?.trim()
+        ? { unitCost: parseQuantity(line.unitCost) ?? undefined }
+        : {}),
       ...(type === VoucherType.receipt && line.item.batchTracking
         ? {
             shade: line.shade.trim() || undefined,

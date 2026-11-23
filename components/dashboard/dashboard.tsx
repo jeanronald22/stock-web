@@ -129,10 +129,10 @@ export function Dashboard() {
               month: "long",
             })}
           </p>
-          <h1 className="mt-1 animate-rise-in text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="mt-1 animate-rise-in text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] sm:text-2xl">
             {t("dashboard.board.title")}
           </h1>
-          <p className="mt-1 text-muted-foreground">
+          <p className="mt-1.5 text-sm text-muted-foreground">
             {t("dashboard.greeting", { name: user.firstName ?? "" })}
           </p>
         </div>

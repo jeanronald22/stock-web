@@ -111,6 +111,11 @@ export type Organization = {
   kybLevel: number
   /** Lien signé vers le logo (D45), relatif à l'API ; null sans logo. */
   logoUrl: string | null
+  /**
+   * Devise du pays, code ISO 4217 (XAF) : prix d'achat et valeur du stock (ADR-015). Absente d'une
+   * réponse gardée hors ligne avant son ajout.
+   */
+  currency?: string
 }
 
 export type User = {
