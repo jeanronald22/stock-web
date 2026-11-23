@@ -60,6 +60,8 @@ export const Routes = {
   voucherRecord: "/bons/fiche",
   /** Réception d'un transfert au dépôt d'arrivée (D27). */
   transferReceipt: "/bons/receptionner",
+  /** Contrôle de ce qui est mis de côté (ADR-016) : remise en stock ou rebut. */
+  inspection: "/bons/controle",
   supplierRecord: "/fournisseurs/fiche",
   customerRecord: "/clients/fiche",
   requestRecord: "/bons/demandes/fiche",

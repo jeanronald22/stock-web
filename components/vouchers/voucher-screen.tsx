@@ -46,6 +46,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { PageBody, PageHeader } from "@/components/workspace/page-header"
+import { Badge } from "@/components/ui/badge"
 import { useStockAccess } from "@/components/workspace/stock-access"
 import { StockPermission } from "@/lib/api/stock"
 import { useVoucher } from "@/lib/api/voucher-queries"
@@ -70,6 +71,7 @@ import {
 import { cn } from "@/lib/utils"
 
 import { useVoucherPdf } from "./use-voucher-pdf"
+import { HeldStockBanner } from "./held-stock-banner"
 import { VoucherPhotos } from "./voucher-photos"
 import {
   DiscrepancyBadge,
@@ -218,6 +220,11 @@ export function VoucherScreen() {
               <TransferStateBadge state={data.transferState} />
             )}
             {data.hasDiscrepancy && <DiscrepancyBadge />}
+            {data.toInspect && (
+              <Badge variant="warning">
+                {t("vouchers.inspection.pending")}
+              </Badge>
+            )}
           </>
         }
         actions={
@@ -290,6 +297,7 @@ export function VoucherScreen() {
       )}
 
       <LinkedVouchers voucher={data} />
+      {data.toInspect && <HeldStockBanner className="mt-4" />}
 
       <div className="mt-6 overflow-hidden rounded-2xl border">
         <Table>
@@ -377,6 +385,11 @@ export function VoucherScreen() {
                     !showCosts && "pr-4"
                   )}
                 >
+                  {line.decision && (
+                    <p className="text-xs font-normal text-muted-foreground">
+                      {t(`vouchers.inspection.decisions.${line.decision}`)}
+                    </p>
+                  )}
                   <MovementLabel
                     movement={movementOf(data.type, line)}
                     format={(quantity) =>

@@ -14,6 +14,7 @@ import { useCategoryTree } from "@/components/categories/use-category-tree"
 import { SearchScene } from "@/components/illustrations/search-scene"
 import { ShelfScene } from "@/components/illustrations/shelf-scene"
 import { OpenInventories } from "@/components/inventory/open-inventories"
+import { HeldStockBanner } from "@/components/vouchers/held-stock-banner"
 import { ItemGridSkeleton } from "@/components/items/item-card"
 import { ItemsTableSkeleton } from "@/components/items/items-table"
 import { usePageTour } from "@/components/tour/tour-provider"
@@ -99,6 +100,7 @@ export function StockScreen() {
         }
       />
       <OpenInventories />
+      <HeldStockBanner className="mt-3" />
       {empty ? (
         <EmptyState
           illustration={<ShelfScene />}

@@ -41,7 +41,8 @@
     "settingsCompany": "Settings · Business",
     "settingsAlerts": "Settings · Alerts",
     "settingsRules": "Settings · Work rules",
-    "profile": "My profile"
+    "profile": "My profile",
+    "inspection": "Returns inspection"
   },
   "common": {
     "retry": "Try again",
@@ -851,7 +852,8 @@
       "DAMAGE": "Damage",
       "ADJUSTMENT": "Adjustment",
       "CUSTOMER_RETURN": "Customer return",
-      "SUPPLIER_RETURN": "Supplier return"
+      "SUPPLIER_RETURN": "Supplier return",
+      "INSPECTION": "Inspection"
     },
     "empty": {
       "title": "No vouchers yet",
@@ -976,7 +978,9 @@
       "unitCost": "Purchase price",
       "unitCostPer": "{currency} / {unit}",
       "lineTotal": "Total {amount}",
-      "unitCostOptional": "Optional"
+      "unitCostOptional": "Optional",
+      "toInspect": "Inspect before restocking",
+      "toInspectHint": "The goods stay aside, out of sellable stock, until a manager inspects them."
     },
     "entry": {
       "see": "See voucher",
@@ -1044,7 +1048,8 @@
         "DAMAGE": "Damage voucher",
         "ADJUSTMENT": "Adjustment voucher",
         "CUSTOMER_RETURN": "Customer return voucher",
-        "SUPPLIER_RETURN": "Supplier return voucher"
+        "SUPPLIER_RETURN": "Supplier return voucher",
+        "INSPECTION": "Inspection voucher"
       },
       "receivedOf": "{received} received of {expected}",
       "countedOf": "{counted} counted (book {book})",
@@ -1212,6 +1217,30 @@
       "transfer": {
         "gaps": "{count, plural, one {# line did not arrive in full:} other {# lines did not arrive in full:}}",
         "gap": "{name}: received {received}, sent {announced}"
+      }
+    },
+    "inspection": {
+      "title": "Returns inspection",
+      "description": "What is still sellable goes back into stock; the rest is scrapped.",
+      "held": "{quantity} to inspect",
+      "restock": "Restock",
+      "scrap": "Scrap",
+      "exceedsHeld": "No more than the {quantity} set aside.",
+      "notePlaceholder": "Damaged packaging, faulty part…",
+      "nothing": "Enter at least one quantity to restock or scrap.",
+      "submit": "Confirm inspection",
+      "done": "Inspection {number} confirmed.",
+      "empty": {
+        "title": "Nothing to inspect",
+        "description": "Customer returns set aside will show up here until you decide."
+      },
+      "banner": "{count, plural, one {# item is waiting for inspection} other {# items are waiting for inspection}}",
+      "bannerHint": "Customer returns set aside, out of sellable stock.",
+      "open": "Inspect",
+      "pending": "To inspect",
+      "decisions": {
+        "RESTOCK": "Restocked",
+        "SCRAP": "Scrapped"
       }
     }
   },
