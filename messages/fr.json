@@ -42,7 +42,11 @@
     "settingsAlerts": "Paramètres · Alertes",
     "settingsRules": "Paramètres · Règles de travail",
     "profile": "Mon profil",
-    "inspection": "Contrôle des retours"
+    "inspection": "Contrôle des retours",
+    "purchaseOrders": "Commandes",
+    "newPurchaseOrder": "Nouvelle commande",
+    "purchaseOrder": "Bon de commande",
+    "editPurchaseOrder": "Modifier la commande"
   },
   "common": {
     "retry": "Réessayer",
@@ -299,7 +303,8 @@
       "administration": "Administration"
     },
     "contacts": "Contacts",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "purchaseOrders": "Commandes"
   },
   "workspace": {
     "toggleSidebar": "Afficher ou masquer le menu",
@@ -2872,5 +2877,100 @@
   "pdf": {
     "credit": "Édité avec Kreskala",
     "phone": "Tél. {phone}"
+  },
+  "purchaseOrders": {
+    "title": "Commandes",
+    "description": "Ce que vous commandez à vos fournisseurs, jusqu’à la livraison.",
+    "new": "Nouvelle commande",
+    "lineCount": "{count, plural, one {# article} other {# articles}}",
+    "tabs": {
+      "toReceive": "À recevoir",
+      "drafts": "Brouillons",
+      "done": "Terminées",
+      "all": "Toutes"
+    },
+    "columns": {
+      "number": "Numéro",
+      "supplier": "Fournisseur",
+      "warehouse": "Livraison",
+      "expectedOn": "Attendue le",
+      "total": "Montant",
+      "status": "État"
+    },
+    "statuses": {
+      "DRAFT": "Brouillon",
+      "ORDERED": "Commandée",
+      "PARTIALLY_RECEIVED": "En partie reçue",
+      "RECEIVED": "Reçue",
+      "CLOSED": "Soldée",
+      "CANCELLED": "Annulée"
+    },
+    "empty": {
+      "toReceive": {
+        "title": "Aucune livraison attendue",
+        "description": "Les commandes passées à vos fournisseurs apparaîtront ici jusqu’à leur réception."
+      },
+      "drafts": {
+        "title": "Aucun brouillon",
+        "description": "Préparez une commande à votre rythme, puis passez-la quand elle est prête."
+      },
+      "done": {
+        "title": "Rien de terminé pour l’instant",
+        "description": "Les commandes reçues, soldées ou annulées sont gardées ici."
+      },
+      "all": {
+        "title": "Aucune commande",
+        "description": "Commandez à vos fournisseurs, puis réceptionnez la livraison en un geste."
+      }
+    },
+    "unavailable": {
+      "title": "Les commandes arrivent bientôt",
+      "description": "Cette fonctionnalité n’est pas encore ouverte à votre entreprise."
+    },
+    "notFound": {
+      "title": "Commande introuvable",
+      "description": "Elle n’existe pas, ou elle concerne un dépôt qui ne vous est pas attribué."
+    },
+    "notEditable": {
+      "title": "Cette commande ne se modifie plus",
+      "description": "Seul un brouillon se modifie. Une commande passée se réceptionne, s’annule ou se solde."
+    },
+    "form": {
+      "newTitle": "Nouvelle commande",
+      "description": "Les articles à commander, leur quantité et leur prix convenu.",
+      "supplier": "Fournisseur",
+      "warehouse": "Dépôt de livraison",
+      "expectedOn": "Livraison attendue le",
+      "notePlaceholder": "Conditions, contact du livreur…",
+      "total": "Montant de la commande",
+      "saveAndPlace": "Enregistrer et commander",
+      "saveDraft": "Enregistrer le brouillon",
+      "linesRequired": "Ajoutez au moins un article.",
+      "saved": "Brouillon {number} enregistré.",
+      "placed": "Commande {number} passée."
+    },
+    "detail": {
+      "createdBy": "Préparée par {name} le {date}",
+      "ordered": "Commandé",
+      "received": "Reçu",
+      "remaining": "Reste à livrer",
+      "receipts": "Réceptions",
+      "overReceived": "Le fournisseur a livré plus que commandé sur au moins une ligne."
+    },
+    "actions": {
+      "receive": "Réceptionner",
+      "place": "Passer la commande",
+      "edit": "Modifier",
+      "cancel": "Annuler la commande",
+      "cancelTitle": "Annuler cette commande ?",
+      "cancelDescription": "Elle reste dans l’historique, marquée annulée. Rien n’a encore été reçu.",
+      "close": "Solder",
+      "closeTitle": "Solder cette commande ?",
+      "closeDescription": "Ce qui reste à livrer ne viendra pas : la commande est close avec ce qui a été reçu.",
+      "placeDone": "Commande passée.",
+      "cancelDone": "Commande annulée.",
+      "closeDone": "Commande soldée."
+    },
+    "receiving": "Réception de la commande"
   }
 }

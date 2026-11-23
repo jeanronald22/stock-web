@@ -116,6 +116,8 @@ export type Organization = {
    * réponse gardée hors ligne avant son ajout.
    */
   currency?: string
+  /** Fonctionnalités ouvertes à l'entreprise (Feature, stock-api) ; absent d'une réponse ancienne. */
+  features?: string[]
 }
 
 export type User = {

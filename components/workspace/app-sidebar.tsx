@@ -38,7 +38,9 @@ export function AppSidebar() {
   const { organization } = useWorkspace()
   const managesTeam = organization.role !== MembershipRole.member
   const entries = workspaceNavigation.filter(
-    (entry) => !entry.teamManagersOnly || managesTeam
+    (entry) =>
+      (!entry.teamManagersOnly || managesTeam) &&
+      (!entry.feature || !!organization.features?.includes(entry.feature))
   )
 
   return (

@@ -8,6 +8,7 @@ import {
   ClipboardClockIcon,
   LockKeyholeIcon,
   PlusIcon,
+  ShoppingCartIcon,
   Undo2Icon,
   WarehouseIcon,
   XIcon,
@@ -59,6 +60,8 @@ import {
 import { isProblem, ProblemCode } from "@/lib/api/problem"
 import { useErrorMessage } from "@/lib/api/use-error-message"
 import { useCustomer } from "@/lib/api/customer-queries"
+import { usePurchaseOrder } from "@/lib/api/purchase-order-queries"
+import type { PurchaseOrder } from "@/lib/api/purchase-orders"
 import { useSupplier } from "@/lib/api/supplier-queries"
 import type { Supplier } from "@/lib/api/suppliers"
 import type { Customer } from "@/lib/api/customers"
@@ -220,6 +223,12 @@ function VoucherEntryLoader({ type }: { type: EntryType }) {
   const warehouses = useWarehouses(CatalogStatus.active, { fresh: true })
   const settings = useStockSettings()
   const origin = useReturnable(originId)
+  // Réception d'une commande (ADR-017) : ce qui reste à livrer est prérempli.
+  const purchaseOrderId =
+    type === VoucherType.receipt
+      ? (searchParams.get(EntryQueryParams.purchaseOrder) ?? undefined)
+      : undefined
+  const purchaseOrder = usePurchaseOrder(purchaseOrderId)
   const previous = useRequest(fromRequestId)
   const previousCustomer = useCustomer(
     previous.data?.customerId ?? startingCustomerId
@@ -240,6 +249,7 @@ function VoucherEntryLoader({ type }: { type: EntryType }) {
     (draftId && !outbox.loaded) ||
     !settings.data ||
     (originId && origin.isPending) ||
+    (purchaseOrderId && purchaseOrder.isPending) ||
     (fromRequestId && previous.isPending) ||
     (startingItemId && startingItem.isPending) ||
     (startingSupplierId && startingSupplier.isPending) ||
@@ -247,6 +257,25 @@ function VoucherEntryLoader({ type }: { type: EntryType }) {
     (previous.data?.customerId && previousCustomer.isPending)
   )
     return <Splash label={t("common.loading")} />
+  if (purchaseOrderId && !purchaseOrder.data) {
+    return (
+      <PageBody>
+        <EmptyState
+          illustration={<SearchScene />}
+          title={t("purchaseOrders.notFound.title")}
+          description={t("purchaseOrders.notFound.description")}
+          action={
+            <Link
+              href={Routes.purchaseOrders}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              {t("purchaseOrders.title")}
+            </Link>
+          }
+        />
+      </PageBody>
+    )
+  }
   if (originId && !origin.data) {
     return (
       <PageBody>
@@ -292,6 +321,7 @@ function VoucherEntryLoader({ type }: { type: EntryType }) {
       type={type}
       warehouses={warehouses.data}
       origin={origin.data}
+      purchaseOrder={purchaseOrder.data}
       previous={previous.data}
       previousCustomer={previousCustomer.data}
       startingItem={startingItem.data}
@@ -317,6 +347,7 @@ function VoucherEntryForm({
   type,
   warehouses,
   origin,
+  purchaseOrder,
   previous,
   previousCustomer,
   startingItem,
@@ -329,6 +360,8 @@ function VoucherEntryForm({
   type: EntryType
   warehouses: Warehouse[]
   origin: Returnable | undefined
+  /** Réception d'une commande (ADR-017). */
+  purchaseOrder: PurchaseOrder | undefined
   previous: VoucherRequest | undefined
   previousCustomer: Customer | undefined
   /** Article déjà sur le bon (bon commencé depuis sa fiche). */
@@ -421,11 +454,13 @@ function VoucherEntryForm({
       )
     ),
     defaultValues: draft?.values ?? {
-      warehouseId: defaultWarehouseId,
+      // Réception d'une commande : son dépôt de livraison et son fournisseur (ADR-017).
+      warehouseId: purchaseOrder?.warehouse.id ?? defaultWarehouseId,
       destinationWarehouseId: previous?.destination?.id ?? "",
       reason: "",
-      supplier:
-        previous?.supplierId && previous.counterparty
+      supplier: purchaseOrder
+        ? purchaseOrder.supplier
+        : previous?.supplierId && previous.counterparty
           ? { id: previous.supplierId, name: previous.counterparty }
           : startingSupplier
             ? { id: startingSupplier.id, name: startingSupplier.name }
@@ -439,24 +474,38 @@ function VoucherEntryForm({
         : null,
       originId: origin?.origin.id ?? previous?.origin?.id ?? "",
       toInspect: false,
-      lines: previous
-        ? previous.lines.map((line) => ({
-            ...newLine(line.item, type),
-            quantity: formatQuantityInput(line.enteredQuantity, locale),
-            unit: line.packagingName ?? BASE_UNIT_CHOICE,
-            batch: line.batch ?? "",
-          }))
-        : startingItem
-          ? [newLine(startingItem, type)]
-          : (origin?.lines ?? [])
-              .filter((line) => line.remaining > 0)
-              .map((line) =>
-                newLine(line.item, type, {
-                  batch: line.batch ?? "",
-                  limit: line.remaining,
-                  quantity: formatQuantityInput(line.remaining, locale),
-                })
-              ),
+      purchaseOrderId: purchaseOrder?.id ?? "",
+      lines: purchaseOrder
+        ? purchaseOrder.lines
+            .filter((line) => line.remaining > 0)
+            .map((line) => ({
+              ...newLine(line.item, type),
+              quantity: formatQuantityInput(line.remaining, locale),
+              unit: BASE_UNIT_CHOICE,
+              unitCost:
+                line.unitCost === null
+                  ? ""
+                  : formatQuantityInput(line.unitCost, locale),
+              purchaseOrderLine: line.position,
+            }))
+        : previous
+          ? previous.lines.map((line) => ({
+              ...newLine(line.item, type),
+              quantity: formatQuantityInput(line.enteredQuantity, locale),
+              unit: line.packagingName ?? BASE_UNIT_CHOICE,
+              batch: line.batch ?? "",
+            }))
+          : startingItem
+            ? [newLine(startingItem, type)]
+            : (origin?.lines ?? [])
+                .filter((line) => line.remaining > 0)
+                .map((line) =>
+                  newLine(line.item, type, {
+                    batch: line.batch ?? "",
+                    limit: line.remaining,
+                    quantity: formatQuantityInput(line.remaining, locale),
+                  })
+                ),
       counterparty:
         previous && !previous.supplierId && !previous.customerId
           ? (previous.counterparty ?? "")
@@ -625,6 +674,14 @@ function VoucherEntryForm({
       })
       rememberLastWarehouse(subject, organization.id, values.warehouseId)
       if (draft) await removeOutboxEntry(draft.id)
+      // Réception d'une commande : on revient à la commande, son reste à livrer à jour.
+      if (purchaseOrder) {
+        toast.success(
+          t(`vouchers.entry.${type}.done`, { number: voucher.number })
+        )
+        router.replace(RecordRoutes.purchaseOrder(purchaseOrder.id))
+        return
+      }
       // Un retour depuis un bon est complet : on ouvre le bon plutôt qu'un écran vide.
       if (fromOrigin) {
         toast.success(
@@ -690,6 +747,7 @@ function VoucherEntryForm({
         description={t(`vouchers.entry.${type}.description`)}
       />
       {origin && <OriginBanner origin={origin} />}
+      {purchaseOrder && <PurchaseOrderBanner order={purchaseOrder} />}
       <VoucherReviewDialog
         review={reviewing?.review ?? null}
         onCancel={() => setReviewing(null)}
@@ -940,6 +998,24 @@ function RecordedBanner({
         <XIcon />
       </Button>
     </div>
+  )
+}
+
+/** Réception d'une commande : laquelle, de quel fournisseur ; les lignes en reprennent le reste. */
+function PurchaseOrderBanner({ order }: { order: PurchaseOrder }) {
+  const t = useTranslations("purchaseOrders")
+  return (
+    <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border bg-muted/40 px-4 py-3 text-sm">
+      <ShoppingCartIcon className="size-4 text-muted-foreground" aria-hidden />
+      {t("receiving")}
+      <Link
+        href={RecordRoutes.purchaseOrder(order.id)}
+        className="font-mono font-semibold hover:underline"
+      >
+        {order.number}
+      </Link>
+      <span className="text-muted-foreground">· {order.supplier.name}</span>
+    </p>
   )
 }
 

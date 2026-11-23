@@ -21,6 +21,7 @@ import { stockApi } from "./stock"
 import { supplierApi } from "./suppliers"
 import { customerApi } from "./customers"
 import { inventoryApi } from "./inventories"
+import { purchaseOrderApi } from "./purchase-orders"
 import { reportApi } from "./reports"
 import { requestApi } from "./voucher-requests"
 import { voucherApi } from "./vouchers"
@@ -36,6 +37,7 @@ type Api = {
   inventories: ReturnType<typeof inventoryApi>
   requests: ReturnType<typeof requestApi>
   reports: ReturnType<typeof reportApi>
+  purchaseOrders: ReturnType<typeof purchaseOrderApi>
   notifications: ReturnType<typeof notificationApi>
   alerts: ReturnType<typeof alertApi>
   company: ReturnType<typeof companyApi>
@@ -69,6 +71,7 @@ export function ApiProvider({ children }: { children: React.ReactNode }) {
       inventories: inventoryApi(send),
       requests: requestApi(send),
       reports: reportApi(send),
+      purchaseOrders: purchaseOrderApi(send),
       notifications: notificationApi(send),
       alerts: alertApi(send),
       company: companyApi(send),
