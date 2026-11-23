@@ -584,3 +584,11 @@ L'audit de recette (`kreskala-audit.md`, bugs 1 à 19) relève des bons qui faus
 - **Rapports** : toujours sans entrée de menu (D43) ; un bouton « Rapports » en tête du tableau de bord, avec les filtres en cours.
 - **« À commander »** compte les articles au seuil, sans les ruptures, partout sur le tableau de bord ; les cartes le précisent.
 - **Démarrage** : l'application part de la dernière configuration reçue et la relit en arrière-plan, au lieu de l'attendre à chaque rechargement.
+
+## D51. Charte d'interface : la finition comme exigence (2026-11-23)
+
+L'écran de connexion a été refait (thème Keycloak) : une colonne centrée, sans panneau de marque ni illustrations, une échelle typographique fixe, des contrôles plus fins et un mode sombre. Validé comme référence pour toute l'application.
+
+- **Règles écrites** dans [`docs/charte-interface.md`](docs/charte-interface.md) : principes, échelle typographique (graisses 400 à 600, jamais 700), grille de 4 px, contrôles (36 px sur ordinateur, 44 px sur téléphone, rayon 10 px), couleurs, mouvement, textes, vérification avant livraison.
+- **Complète D12 et D40** : la marque ne change pas (vert #007A55, neutres purs, Inter, Geist Mono). Le rayon passe de 0,45 rem à 10 px pour les contrôles.
+- **Application progressive** : socle (jetons, composants de base) d'abord, puis écran par écran, chacun vérifié en clair, en sombre et sur téléphone.
