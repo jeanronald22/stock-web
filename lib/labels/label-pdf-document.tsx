@@ -8,6 +8,7 @@ import {
   View,
 } from "@react-pdf/renderer"
 
+import { forPdf } from "@/lib/pdf/pdf-text"
 import { PDF_FONT } from "@/lib/pdf/pdf-fonts"
 
 import type { BarcodeShape } from "./barcode"
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
  * laissés vides.
  */
 export function LabelPdfDocument({
-  labels,
+  labels: raw,
   format,
   skip,
   title,
@@ -77,6 +78,7 @@ export function LabelPdfDocument({
   skip: number
   title: string
 }) {
+  const labels = forPdf(raw)
   const perPage = labelsPerPage(format)
   const slots: (LabelData | null)[] = [
     ...Array.from({ length: format.sheet ? skip : 0 }, () => null),

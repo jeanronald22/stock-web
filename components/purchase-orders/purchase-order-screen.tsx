@@ -1,6 +1,11 @@
 "use client"
 
-import { PackageCheckIcon, PencilIcon, SendIcon } from "lucide-react"
+import {
+  FileDownIcon,
+  PackageCheckIcon,
+  PencilIcon,
+  SendIcon,
+} from "lucide-react"
 import Link from "next/link"
 import { useFormatter, useTranslations } from "next-intl"
 import { toast } from "sonner"
@@ -48,6 +53,7 @@ import { EntryQueryParams, RecordRoutes, Routes } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
 import { PurchaseOrderBadge } from "./purchase-order-badge"
+import { usePurchaseOrderPdf } from "./use-purchase-order-pdf"
 
 export function PurchaseOrderScreen() {
   const t = useTranslations()
@@ -89,6 +95,7 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
   const { money } = useMoney()
   const { can, covers } = useStockAccess()
   const action = usePurchaseOrderAction()
+  const pdf = usePurchaseOrderPdf()
   const manages =
     can(StockPermission.managePurchases) && covers(order.warehouse.id)
   const receives =
@@ -131,6 +138,17 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
                 <PackageCheckIcon />
                 {t("purchaseOrders.actions.receive")}
               </Link>
+            )}
+            {/* À envoyer au fournisseur : pour qui gère les commandes, une fois passée. */}
+            {manages && order.status !== PurchaseOrderStatus.draft && (
+              <Button
+                variant="outline"
+                disabled={pdf.busy}
+                onClick={() => void pdf.download(order.id)}
+              >
+                <FileDownIcon />
+                {t("purchaseOrders.actions.pdf")}
+              </Button>
             )}
             {manages && order.status === PurchaseOrderStatus.draft && (
               <>

@@ -1,6 +1,6 @@
 "use client"
 
-import { SendIcon, WarehouseIcon, XIcon } from "lucide-react"
+import { SendIcon, SparklesIcon, WarehouseIcon, XIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useState, type FormEvent } from "react"
@@ -31,6 +31,7 @@ import { PageBody, PageHeader } from "@/components/workspace/page-header"
 import { useStockAccess } from "@/components/workspace/stock-access"
 import {
   usePurchaseOrderAction,
+  usePurchaseSuggestions,
   useSavePurchaseOrder,
 } from "@/lib/api/purchase-order-queries"
 import type {
@@ -119,6 +120,34 @@ export function PurchaseOrderForm({ order }: { order?: PurchaseOrder }) {
       })) ?? []
   )
   const [submitted, setSubmitted] = useState(false)
+  // Articles au seuil dans le dépôt, ceux du fournisseur s'il est choisi : proposés en un geste.
+  const suggestions = usePurchaseSuggestions(
+    warehouseId || undefined,
+    supplier?.id
+  )
+  const suggested = (suggestions.data ?? []).filter(
+    (suggestion) => !lines.some((line) => line.item.id === suggestion.item.id)
+  )
+  const addSuggestions = () =>
+    setLines((current) => [
+      ...current,
+      ...suggested.map((suggestion) => {
+        const unit = suggestion.packagingName ?? BASE_UNIT
+        return {
+          key: crypto.randomUUID(),
+          item: suggestion.item,
+          quantity: formatQuantityInput(suggestion.enteredQuantity, locale),
+          unit,
+          unitCost:
+            suggestion.lastPurchaseCost === null
+              ? ""
+              : formatQuantityInput(
+                  suggestion.lastPurchaseCost * factorOf(suggestion.item, unit),
+                  locale
+                ),
+        }
+      }),
+    ])
   const choices = (warehouses.data ?? []).filter(
     (warehouse) => can(StockPermission.managePurchases) && covers(warehouse.id)
   )
@@ -256,6 +285,29 @@ export function PurchaseOrderForm({ order }: { order?: PurchaseOrder }) {
             </Field>
           </div>
 
+          {suggested.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-primary/30 bg-primary/5 p-3">
+              <SparklesIcon className="size-5 text-primary" aria-hidden />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">
+                  {t("purchaseOrders.suggestions.title", {
+                    count: suggested.length,
+                  })}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {t("purchaseOrders.suggestions.hint")}
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={addSuggestions}
+              >
+                {t("purchaseOrders.suggestions.add")}
+              </Button>
+            </div>
+          )}
           <ItemPicker
             supplier={supplier}
             excludedIds={new Set(lines.map((line) => line.item.id))}

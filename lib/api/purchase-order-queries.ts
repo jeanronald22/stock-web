@@ -29,6 +29,17 @@ export const purchaseOrderKeys = {
     ] as const,
   order: (organizationId: string | null, id: string) =>
     [...stockKeys.all(organizationId), "purchase-order", id] as const,
+  suggestions: (
+    organizationId: string | null,
+    warehouseId: string,
+    supplierId: string | undefined
+  ) =>
+    [
+      ...stockKeys.all(organizationId),
+      "purchase-suggestions",
+      warehouseId,
+      supplierId,
+    ] as const,
 }
 
 function useOrganizationId() {
@@ -57,6 +68,24 @@ export function usePurchaseOrder(id: string | undefined) {
     queryKey: purchaseOrderKeys.order(organizationId, id ?? ""),
     queryFn: () => purchaseOrders.order(id!),
     enabled: !!organizationId && !!id,
+  })
+}
+
+/** Articles à recommander dans le dépôt, du fournisseur s'il est choisi (ADR-017). */
+export function usePurchaseSuggestions(
+  warehouseId: string | undefined,
+  supplierId: string | undefined
+) {
+  const { purchaseOrders } = useApi()
+  const organizationId = useOrganizationId()
+  return useQuery({
+    queryKey: purchaseOrderKeys.suggestions(
+      organizationId,
+      warehouseId ?? "",
+      supplierId
+    ),
+    queryFn: () => purchaseOrders.suggestions(warehouseId!, supplierId),
+    enabled: !!organizationId && !!warehouseId,
   })
 }
 
