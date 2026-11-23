@@ -27,7 +27,7 @@ export function ItemThumb({
     <span
       aria-hidden
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden bg-primary/10 text-primary",
+        "flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground/60",
         SIZES[size],
         className
       )}

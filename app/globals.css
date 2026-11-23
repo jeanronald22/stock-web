@@ -142,7 +142,8 @@
   --chart-3: oklch(0.596 0.145 163.225);
   --chart-4: oklch(0.508 0.118 165.612);
   --chart-5: oklch(0.432 0.095 166.913);
-  --radius: 0.45rem;
+  /* Charte d'interface (D51) : 10 px pour les champs et boutons, 14 px pour les cartes. */
+  --radius: 0.625rem;
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
@@ -225,6 +226,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Inter : a simple (cv11) et chiffres ouverts (ss01), charte d'interface (D51). */
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

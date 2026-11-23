@@ -39,7 +39,7 @@ export function PageHeader({
         {visual}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h1 className="animate-rise-in text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h1 className="animate-rise-in text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-2xl">
               {title}
             </h1>
             {badges && (
@@ -50,7 +50,7 @@ export function PageHeader({
           </div>
           {description && (
             // Une adresse e-mail sous un nom ne se coupe pas d'elle-même : elle passe à la ligne où il faut.
-            <p className="mt-1 wrap-anywhere text-muted-foreground">
+            <p className="mt-1.5 text-sm wrap-anywhere text-pretty text-muted-foreground">
               {description}
             </p>
           )}

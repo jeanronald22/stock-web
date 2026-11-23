@@ -58,7 +58,7 @@ export function LegalDocument({
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
-        <h1 className="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           {content.title}
         </h1>
         <p className="mt-3 font-mono text-xs tracking-wide text-muted-foreground uppercase">
@@ -93,7 +93,7 @@ export function LegalDocument({
             id={section.id}
             className="mt-12 scroll-mt-6"
           >
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-2xl font-semibold tracking-tight">
               <span className="mr-2 text-primary">{index + 1}.</span>
               {section.title}
             </h2>
