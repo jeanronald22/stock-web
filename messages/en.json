@@ -703,7 +703,10 @@
       "periodLabel": "Period shown",
       "inbound": "Ins",
       "outbound": "Outs",
-      "maximum": "maximum {quantity}"
+      "maximum": "maximum {quantity}",
+      "value": "Value",
+      "averageCost": "Average cost {cost} / {unit}",
+      "noCost": "No purchase price"
     },
     "more": {
       "label": "Catalogue options",
@@ -893,7 +896,10 @@
       "closesInventory": "Gaps of the stocktake:",
       "seeInventory": "see the stocktake",
       "preparedBy": "Prepared by",
-      "labels": "Labels"
+      "labels": "Labels",
+      "amount": "Amount",
+      "unitPrice": "{price} / {unit}",
+      "total": "Receipt total"
     },
     "form": {
       "noWarehouse": "No active depot. Declare a depot first.",
@@ -966,7 +972,11 @@
       "mixedConsequence": "The customer may notice when laying them: prefer a single batch if possible.",
       "expiresOn": "Expires",
       "tooOld": "{days, plural, =0 {The voucher is dated the same day. Beyond that, ask a general manager.} one {At most # day back. Beyond that, ask a general manager.} other {At most # days back. Beyond that, ask a general manager.}}",
-      "notOffered": "Not yet offered in this warehouse: it will be once validated."
+      "notOffered": "Not yet offered in this warehouse: it will be once validated.",
+      "unitCost": "Purchase price",
+      "unitCostPer": "{currency} / {unit}",
+      "lineTotal": "Total {amount}",
+      "unitCostOptional": "Optional"
     },
     "entry": {
       "see": "See voucher",
@@ -2538,6 +2548,11 @@
       "empty": "No vouchers during the period.",
       "vouchers": "{count, plural, one {# voucher} other {# vouchers}}",
       "detail": "{inbound} inbound · {outbound} outbound · {corrections, plural, one {# correction} other {# corrections}}"
+    },
+    "stockValue": {
+      "title": "Stock value",
+      "hint": "At average purchase cost",
+      "unvalued": "{count, plural, one {# item has no purchase price: enter it on the next receipt.} other {# items have no purchase price: enter them on the next receipt.}}"
     }
   },
   "offline": {

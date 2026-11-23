@@ -37,7 +37,7 @@ export function OrganizationPicker() {
       <main className="flex flex-1 justify-center px-4 pt-6 pb-16 sm:pt-16">
         <div className="w-full max-w-lg animate-rise-in">
           {/* Invitée sans entreprise : on lui propose de rejoindre l'équipe, ou de créer la sienne. */}
-          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 className="text-[1.625rem] leading-tight font-semibold tracking-[-0.022em] text-balance sm:text-[1.75rem]">
             {invitedOnly
               ? t("organizations.invitedTitle")
               : t("organizations.title")}

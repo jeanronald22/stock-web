@@ -20,6 +20,8 @@ export const VoucherPaths = {
   returnable: (id: string) => `/v1/vouchers/${id}/returnable`,
   stock: "/v1/stock",
   itemStock: (itemId: string) => `/v1/stock/items/${itemId}`,
+  /** Valeur du stock au coût moyen (ADR-015). */
+  stockValue: "/v1/stock/value",
 } as const
 
 export const VoucherQueryParams = {
@@ -215,6 +217,8 @@ export type VoucherLine = {
   expiresOn: string | null
   /** Emplacement actuel de l'article dans le dépôt du bon (D37). */
   location: LocationRef | null
+  /** Réception : prix saisi par unité de base, pour qui voit les coûts (ADR-015). */
+  unitCost?: number | null
 }
 
 export type Voucher = Omit<VoucherSummary, "lineCount"> & {
@@ -252,6 +256,8 @@ export type VoucherLineInput = {
   shade?: string
   caliber?: string
   expiresOn?: string
+  /** Réception : prix d'une unité saisie (un carton si packagingName), facultatif (ADR-015). */
+  unitCost?: number
 }
 
 export type VoucherInput = {
@@ -345,7 +351,25 @@ export type WarehouseStock = {
   quantity: number
   batches: BatchQuantity[]
 }
-export type ItemStock = { itemId: string; warehouses: WarehouseStock[] }
+/**
+ * Valorisation d'un article (ADR-015), pour qui voit les coûts. Coûts par unité de base ;
+ * [averageCost] nul : aucun prix connu. [value] : son stock dans les dépôts du rôle.
+ */
+export type ItemValuation = {
+  averageCost: number | null
+  value: number | null
+  /** Dernier prix saisi à une réception : il préremplit la suivante. */
+  lastPurchaseCost: number | null
+}
+export type ItemStock = {
+  itemId: string
+  warehouses: WarehouseStock[]
+  /** Absente pour qui ne voit pas les coûts. */
+  valuation?: ItemValuation | null
+}
+
+/** Valeur du stock au coût moyen ; [unvaluedItems] : articles en stock sans aucun prix connu. */
+export type StockValue = { value: number; unvaluedItems: number }
 
 /** [from] et [to] : jours inclus (AAAA-MM-JJ), comptés dans le fuseau des dépôts par l'API. */
 export type VoucherSearch = {
@@ -455,6 +479,14 @@ export const voucherApi = (send: ApiClient) => {
         ...scoped,
         method: "GET",
         path: VoucherPaths.itemStock(itemId),
+      }),
+    stockValue: (warehouseIds: string[]) =>
+      send<StockValue>({
+        ...scoped,
+        method: "GET",
+        path:
+          VoucherPaths.stockValue +
+          query({ [VoucherQueryParams.warehouseId]: warehouseIds }),
       }),
   }
 }

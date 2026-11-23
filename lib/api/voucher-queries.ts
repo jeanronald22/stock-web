@@ -42,6 +42,8 @@ export const voucherKeys = {
     [...stockKeys.all(organizationId), "levels", search, page, size] as const,
   itemStock: (organizationId: string | null, itemId: string) =>
     [...stockKeys.all(organizationId), "item-stock", itemId] as const,
+  stockValue: (organizationId: string | null, warehouseIds: string[]) =>
+    [...stockKeys.all(organizationId), "value", warehouseIds] as const,
 }
 
 function useOrganizationId() {
@@ -121,6 +123,17 @@ export function useItemStocks(itemIds: string[]) {
       queryFn: () => vouchers.itemStock(itemId),
       enabled: !!organizationId,
     })),
+  })
+}
+
+/** Valeur du stock des dépôts filtrés (vides : tous), pour qui voit les coûts (ADR-015). */
+export function useStockValue(warehouseIds: string[], enabled: boolean) {
+  const { vouchers } = useApi()
+  const organizationId = useOrganizationId()
+  return useQuery({
+    queryKey: voucherKeys.stockValue(organizationId, warehouseIds),
+    queryFn: () => vouchers.stockValue(warehouseIds),
+    enabled: enabled && !!organizationId,
   })
 }
 

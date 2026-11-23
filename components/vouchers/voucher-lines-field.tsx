@@ -2,7 +2,7 @@
 
 import { TriangleAlertIcon, XIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   Controller,
   useFieldArray,
@@ -35,6 +35,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
+import { useStockAccess } from "@/components/workspace/stock-access"
+import { StockPermission } from "@/lib/api/stock"
 import {
   incomingTypes,
   VoucherLimits,
@@ -43,11 +45,15 @@ import {
 } from "@/lib/api/vouchers"
 import { useItemStock, useItemStocks } from "@/lib/api/voucher-queries"
 import { parseQuantity } from "@/lib/forms/quantity"
+import { useMoney } from "@/lib/money/use-money"
+import { cn } from "@/lib/utils"
 
 import { ItemPicker } from "./item-picker"
 import {
   BASE_UNIT_CHOICE,
   baseQuantity,
+  convertUnitCost,
+  formatCost,
   newLine,
   type VoucherFormValues,
 } from "./voucher-form-schema"
@@ -261,10 +267,28 @@ function VoucherLineRow({
   const errors = shown ? form.formState.errors.lines?.[index] : undefined
   // Le stock part du dépôt (sortie, transfert, casse) ou y est compté : le disponible s'affiche.
   const issue = !incomingTypes.has(type)
+  const receipt = type === VoucherType.receipt
+  // Qui voit les coûts retrouve le dernier prix d'achat (ADR-015) ; un magasinier saisit celui du BL.
+  const seesCosts = useStockAccess().can(StockPermission.viewCosts)
+  const { money, symbol } = useMoney()
   // Réception par lot : le stock dit ce qu'on sait déjà des lots de l'article (nuance, calibre).
   const stock = useItemStock(
-    issue || line.item.batchTracking ? line.itemId : undefined
+    issue || line.item.batchTracking || (receipt && seesCosts)
+      ? line.itemId
+      : undefined
   )
+  const lastCost = stock.data?.valuation?.lastPurchaseCost ?? null
+  // Prérempli une fois, dans l'unité choisie, sans écraser ce qui a déjà été tapé.
+  const prefilled = useRef(false)
+  useEffect(() => {
+    if (!receipt || lastCost === null || prefilled.current) return
+    prefilled.current = true
+    if (form.getValues(`lines.${index}.unitCost`)?.trim()) return
+    form.setValue(
+      `lines.${index}.unitCost`,
+      formatCost(lastCost * baseQuantity(line.item, 1, line.unit))
+    )
+  }, [receipt, lastCost, form, index, line.item, line.unit])
   const inWarehouse = stock.data?.warehouses.find(
     (entry) => entry.warehouse.id === warehouseId
   )
@@ -329,6 +353,13 @@ function VoucherLineRow({
       : null
   const gap =
     entered !== null && reference !== null ? inBase(entered) - reference : null
+  const enteredCost = line.unitCost?.trim()
+    ? parseQuantity(line.unitCost)
+    : null
+  const lineTotal =
+    entered !== null && entered > 0 && enteredCost !== null
+      ? entered * enteredCost
+      : null
 
   const quantityField = form.register(`lines.${index}.quantity`)
   const quantityText = adjustment
@@ -340,9 +371,9 @@ function VoucherLineRow({
 
   return (
     <li className="animate-rise-in rounded-xl border p-3">
-      {/* Téléphone : l'article sur une ligne, puis la quantité et son unité côte à côte. */}
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-2 md:grid-cols-[minmax(0,1.2fr)_6.5rem_minmax(11rem,1.2fr)_minmax(0,1fr)_auto] md:items-start">
-        <div className="col-span-2 flex min-h-11 items-center justify-between gap-2 md:col-span-1 md:pr-2">
+      {/* L'article sur sa propre ligne, son nom en entier ; dessous, la quantité, l'unité et le lot. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-2 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)] md:items-start">
+        <div className="col-span-2 flex min-h-9 items-center justify-between gap-2 md:col-span-3">
           <span className="flex min-w-0 items-center gap-3">
             <ItemThumb imageUrl={line.item.imageUrl} size="sm" />
             <span className="min-w-0">
@@ -357,12 +388,11 @@ function VoucherLineRow({
               )}
             </span>
           </span>
-          {/* Téléphone : le retrait à côté du nom, sans ligne à lui seul. */}
           <Button
             type="button"
             variant="ghost"
-            size="icon"
-            className="md:hidden"
+            size="icon-sm"
+            className="text-muted-foreground"
             aria-label={`${t("vouchers.form.remove")} · ${line.item.name}`}
             onClick={onRemove}
           >
@@ -393,12 +423,23 @@ function VoucherLineRow({
               <Select
                 items={unitItems}
                 value={field.value}
-                onValueChange={(value) =>
-                  field.onChange(value ?? BASE_UNIT_CHOICE)
-                }
+                onValueChange={(value) => {
+                  const next = value ?? BASE_UNIT_CHOICE
+                  // Le prix suit l'unité : 1 500 la pièce devient 18 000 le carton de 12.
+                  const cost = form.getValues(`lines.${index}.unitCost`)
+                  if (cost)
+                    form.setValue(
+                      `lines.${index}.unitCost`,
+                      convertUnitCost(line.item, cost, field.value, next)
+                    )
+                  field.onChange(next)
+                }}
               >
                 <SelectTrigger
-                  className="w-full"
+                  className={cn(
+                    "w-full",
+                    !line.item.batchTracking && "md:col-span-2"
+                  )}
                   aria-label={`${t("vouchers.form.unit")} · ${line.item.name}`}
                 >
                   <SelectValue />
@@ -415,14 +456,19 @@ function VoucherLineRow({
             )}
           />
         ) : (
-          <div className="flex h-11 items-center rounded-lg border bg-muted/40 px-3.5 text-muted-foreground">
+          <div
+            className={cn(
+              "flex h-11 items-center rounded-lg border bg-muted/40 px-3.5 text-muted-foreground sm:h-9 sm:px-3 sm:text-sm",
+              !line.item.batchTracking && "md:col-span-2"
+            )}
+          >
             {unitItems[0].label}
           </div>
         )}
-        <div className="col-span-2 empty:hidden md:col-span-1 md:empty:block">
+        <div className="col-span-2 empty:hidden md:col-span-1">
           {line.item.batchTracking &&
             (fixedBatch ? (
-              <div className="flex h-11 items-center rounded-lg border bg-muted/40 px-3.5 text-muted-foreground">
+              <div className="flex h-11 items-center rounded-lg border bg-muted/40 px-3.5 text-muted-foreground sm:h-9 sm:px-3 sm:text-sm">
                 {t("vouchers.form.batch")} {line.batch}
               </div>
             ) : batchInput ? (
@@ -465,16 +511,6 @@ function VoucherLineRow({
               />
             ))}
         </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="hidden justify-self-end md:inline-flex"
-          aria-label={`${t("vouchers.form.remove")} · ${line.item.name}`}
-          onClick={onRemove}
-        >
-          <XIcon />
-        </Button>
       </div>
       {traitsInput && (
         <div className="mt-2 grid grid-cols-2 gap-2 md:max-w-xl md:grid-cols-[1fr_1fr_1.4fr]">
@@ -527,10 +563,49 @@ function VoucherLineRow({
           </InputGroupInputBox>
         </div>
       )}
+      {receipt && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <label
+            htmlFor={`unit-cost-${index}`}
+            className="shrink-0 text-sm text-muted-foreground"
+          >
+            {t("vouchers.form.unitCost")}
+          </label>
+          <InputGroup className="w-full sm:w-64">
+            <InputGroupInput
+              id={`unit-cost-${index}`}
+              inputMode="decimal"
+              placeholder={t("vouchers.form.unitCostOptional")}
+              aria-label={`${t("vouchers.form.unitCost")} · ${line.item.name}`}
+              aria-invalid={!!errors?.unitCost}
+              className="tabular-nums"
+              {...form.register(`lines.${index}.unitCost`)}
+            />
+            {symbol && (
+              <InputGroupAddon align="inline-end">
+                <InputGroupText>
+                  {t("vouchers.form.unitCostPer", {
+                    currency: symbol,
+                    unit:
+                      unitItems.find((unit) => unit.value === line.unit)
+                        ?.label ?? unitItems[0].label,
+                  })}
+                </InputGroupText>
+              </InputGroupAddon>
+            )}
+          </InputGroup>
+          {lineTotal !== null && (
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {t("vouchers.form.lineTotal", { amount: money(lineTotal) })}
+            </span>
+          )}
+        </div>
+      )}
       <div className="mt-1 flex flex-wrap gap-x-4 text-sm">
         <FieldError errors={[errors?.quantity]} />
         <FieldError errors={[errors?.batch]} />
         <FieldError errors={[errors?.expected]} />
+        <FieldError errors={[errors?.unitCost]} />
 
         {/* Une entrée propose l'article dans le dépôt (D21) : on le dit plutôt que de le faire en silence. */}
         {!issue &&

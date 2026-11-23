@@ -703,7 +703,10 @@
       "periodLabel": "Période de la courbe",
       "inbound": "Entrées",
       "outbound": "Sorties",
-      "maximum": "maximum {quantity}"
+      "maximum": "maximum {quantity}",
+      "value": "Valeur",
+      "averageCost": "Coût moyen {cost} / {unit}",
+      "noCost": "Aucun prix d’achat"
     },
     "more": {
       "label": "Options du catalogue",
@@ -893,7 +896,10 @@
       "closesInventory": "Écarts de l’inventaire :",
       "seeInventory": "voir l’inventaire",
       "preparedBy": "Préparé par",
-      "labels": "Étiquettes"
+      "labels": "Étiquettes",
+      "amount": "Montant",
+      "unitPrice": "{price} / {unit}",
+      "total": "Total de la réception"
     },
     "form": {
       "noWarehouse": "Aucun dépôt actif. Déclarez d’abord un dépôt.",
@@ -966,7 +972,11 @@
       "mixedConsequence": "Le client risque de le voir à la pose : préférez un seul lot si possible.",
       "expiresOn": "Périme le",
       "tooOld": "{days, plural, =0 {Le bon se date du jour même. Au-delà, demandez à un gérant.} one {Au plus # jour en arrière. Au-delà, demandez à un gérant.} other {Au plus # jours en arrière. Au-delà, demandez à un gérant.}}",
-      "notOffered": "Pas encore proposé dans ce dépôt : il le sera à la validation."
+      "notOffered": "Pas encore proposé dans ce dépôt : il le sera à la validation.",
+      "unitCost": "Prix d’achat",
+      "unitCostPer": "{currency} / {unit}",
+      "lineTotal": "Total {amount}",
+      "unitCostOptional": "Facultatif"
     },
     "entry": {
       "see": "Voir le bon",
@@ -2538,6 +2548,11 @@
       "empty": "Aucun bon sur la période.",
       "vouchers": "{count, plural, one {# bon} other {# bons}}",
       "detail": "{inbound, plural, one {# entrée} other {# entrées}} · {outbound, plural, one {# sortie} other {# sorties}} · {corrections, plural, one {# correction} other {# corrections}}"
+    },
+    "stockValue": {
+      "title": "Valeur du stock",
+      "hint": "Au coût moyen d’achat",
+      "unvalued": "{count, plural, one {# article sans prix d’achat : saisissez son prix à la prochaine réception.} other {# articles sans prix d’achat : saisissez leur prix à la prochaine réception.}}"
     }
   },
   "offline": {

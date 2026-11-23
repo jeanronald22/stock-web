@@ -23,7 +23,7 @@ export function DoneStep({
       <main className="flex flex-1 items-center justify-center px-4 pb-16">
         <div className="flex w-full max-w-md flex-col items-center text-center">
           <ValidatedScene className="w-64" />
-          <h1 className="mt-8 animate-rise-in text-3xl font-semibold tracking-tight [animation-delay:200ms]">
+          <h1 className="mt-8 animate-rise-in text-[1.625rem] leading-tight font-semibold tracking-[-0.022em] text-balance [animation-delay:200ms] sm:text-[1.75rem]">
             {t("title")}
           </h1>
           <p className="mt-3 animate-rise-in text-lg text-pretty text-muted-foreground [animation-delay:300ms]">

@@ -3,11 +3,11 @@
 import {
   ArrowRightIcon,
   ArrowRightLeftIcon,
+  BanknoteIcon,
   CircleGaugeIcon,
   HistoryIcon,
   InfoIcon,
   PackageIcon,
-  RulerIcon,
   WarehouseIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -48,6 +48,8 @@ import {
 } from "@/lib/api/stock"
 import { useItem, useWarehouses } from "@/lib/api/stock-queries"
 import { useItemStock, useVouchersPage } from "@/lib/api/voucher-queries"
+import type { ItemValuation } from "@/lib/api/vouchers"
+import { useMoney } from "@/lib/money/use-money"
 import { waitsForNetwork } from "@/lib/offline/waits-for-network"
 import {
   ItemSection,
@@ -169,7 +171,12 @@ function ItemDetails({
         }
       />
 
-      <KeyFacts item={item} loaded={stock.isSuccess} {...summary} />
+      <KeyFacts
+        item={item}
+        loaded={stock.isSuccess}
+        valuation={stock.data?.valuation}
+        {...summary}
+      />
 
       <Tabs
         value={section}
@@ -247,6 +254,7 @@ function ItemDetails({
 function KeyFacts({
   item,
   loaded,
+  valuation,
   lines,
   total,
   state,
@@ -254,6 +262,8 @@ function KeyFacts({
 }: {
   item: Item
   loaded: boolean
+  /** Pour qui voit les coûts (ADR-015). */
+  valuation?: ItemValuation | null
   lines: WarehouseLine[]
   total: number
   state: StockState
@@ -267,6 +277,7 @@ function KeyFacts({
   const search = useMemo(() => ({ itemId: item.id }), [item.id])
   const latest = useVouchersPage(search, 0, 1)
   const last = latest.data?.items[0]
+  const { money } = useMoney()
 
   if (!loaded) return <Skeleton className="mt-6 h-16 rounded-xl" aria-hidden />
   return (
@@ -288,6 +299,28 @@ function KeyFacts({
           {quantityLabel(item.baseUnit, total)}
         </span>
       </KeyFact>
+      {valuation && (
+        <KeyFact
+          icon={BanknoteIcon}
+          label={t("items.detail.value")}
+          hint={
+            valuation.averageCost !== null
+              ? t("items.detail.averageCost", {
+                  cost: money(valuation.averageCost),
+                  unit: t(`units.${item.baseUnit}.label`).toLowerCase(),
+                })
+              : null
+          }
+        >
+          {valuation.value !== null ? (
+            <span className="num">{money(valuation.value)}</span>
+          ) : (
+            <span className="font-normal text-muted-foreground">
+              {t("items.detail.noCost")}
+            </span>
+          )}
+        </KeyFact>
+      )}
       <KeyFact
         icon={WarehouseIcon}
         label={t("items.detail.warehouses")}
@@ -319,13 +352,6 @@ function KeyFacts({
               : t("items.detail.noMovement")}
           </span>
         )}
-      </KeyFact>
-      <KeyFact
-        icon={RulerIcon}
-        label={t("items.detail.unit")}
-        hint={item.batchTracking ? t("items.detail.byBatch") : null}
-      >
-        {t(`units.${item.baseUnit}.label`)}
       </KeyFact>
     </dl>
   )
