@@ -2961,7 +2961,8 @@
       "received": "Reçu",
       "remaining": "Reste à livrer",
       "receipts": "Réceptions",
-      "overReceived": "Le fournisseur a livré plus que commandé sur au moins une ligne."
+      "overReceived": "Le fournisseur a livré plus que commandé sur au moins une ligne.",
+      "orderedOf": "sur {quantity}"
     },
     "actions": {
       "receive": "Réceptionner",
@@ -2996,6 +2997,7 @@
       "orderedBy": "Commandé par",
       "supplierAgreement": "Bon pour accord du fournisseur",
       "footer": "Bon de commande émis le {date}"
-    }
+    },
+    "tabsLabel": "État des commandes"
   }
 }

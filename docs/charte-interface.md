@@ -12,7 +12,7 @@ pas la tâche. L'identité reste celle de Kreskala : vert #007A55, neutres purs,
 - **Le contenu d'abord.** Pas de décor : ni dégradé, ni quadrillage, ni illustration qui
   occupe la place d'une information. Le vert sert à agir, pas à décorer.
 - **Une action principale par écran**, en bouton plein. Le reste en contour, en lien ou dans « … ».
-- **Ordre des actions d'un en-tête** : boutons secondaires, puis l'action principale, puis le menu « ⋮ », **toujours en dernier**. Jamais de menu entre deux boutons.
+- **Ordre des actions d'un en-tête** : l'action principale d'abord, puis les boutons secondaires, puis le menu « ⋮ », **toujours en dernier**. Jamais de menu entre deux boutons. Une action rare ou sans retour (annuler, solder, archiver) va dans « ⋮ », confirmée.
 - **Une colonne de lecture.** Les écrans d'entrée (connexion, création, invitation, messages
   pleine page) tiennent dans une colonne centrée de 360 px. Les formulaires de l'application
   ne dépassent pas 640 px de large.

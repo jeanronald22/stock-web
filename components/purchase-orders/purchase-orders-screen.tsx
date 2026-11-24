@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { EmptyState } from "@/components/catalog/empty-state"
+import { StatusTabs } from "@/components/catalog/status-tabs"
 import { TruckScene } from "@/components/illustrations/truck-scene"
 import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -28,7 +29,6 @@ import {
 import { StockPermission } from "@/lib/api/stock"
 import { useMoney } from "@/lib/money/use-money"
 import { RecordRoutes, Routes } from "@/lib/routes"
-import { cn } from "@/lib/utils"
 
 import { PurchaseOrderBadge } from "./purchase-order-badge"
 
@@ -77,25 +77,15 @@ export function PurchaseOrdersScreen() {
         description={t("description")}
         actions={newButton}
       />
-      <div role="tablist" className="mt-6 flex flex-wrap gap-2">
-        {(Object.keys(TABS) as Tab[]).map((key) => (
-          <button
-            key={key}
-            role="tab"
-            type="button"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={cn(
-              "h-9 rounded-full border px-3.5 text-sm font-medium transition-colors",
-              tab === key
-                ? "border-primary/40 bg-primary/10 text-primary"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            )}
-          >
-            {t(`tabs.${key}`)}
-          </button>
-        ))}
-      </div>
+      <StatusTabs
+        label={t("tabsLabel")}
+        tabs={(Object.keys(TABS) as Tab[]).map((key) => ({
+          value: key,
+          label: t(`tabs.${key}`),
+        }))}
+        value={tab}
+        onChange={setTab}
+      />
       {!orders.data ? (
         <Skeleton className="mt-4 h-64 rounded-2xl" />
       ) : orders.data.items.length === 0 ? (
