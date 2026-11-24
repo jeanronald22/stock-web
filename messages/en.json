@@ -531,7 +531,7 @@
     "title": "Items",
     "description": "Everything you stock, with its units and depots.",
     "new": "New item",
-    "searchPlaceholder": "Name or reference",
+    "searchPlaceholder": "Search",
     "allWarehouses": "All depots",
     "empty": {
       "title": "Create your first item",

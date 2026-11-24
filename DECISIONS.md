@@ -659,3 +659,4 @@ Suite de la passe écran par écran (D51), rubrique Opérations.
 - **Filtres** de la barre à 240 px : « Toutes les catégories » ne se coupe plus.
 - **Recherche** : « Article ou référence » (Stock), « Nom ou référence » (Articles), lisibles en entier sur téléphone.
 - **Cartes** : le détail des conditionnements tient sur une ligne ; les quantités s'alignent d'une carte à l'autre.
+- **Ordre des actions d'un en-tête** (règle ajoutée à la charte) : boutons secondaires, action principale, puis le menu « ⋮ » toujours en dernier. Articles : « Catégories », « Nouvel article », « ⋮ » (le menu était entre les deux). Recherche des articles : « Rechercher », entière sur téléphone malgré les boutons de la barre.

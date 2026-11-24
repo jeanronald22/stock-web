@@ -531,7 +531,7 @@
     "title": "Articles",
     "description": "Tout ce que vous stockez, avec ses unités et ses dépôts.",
     "new": "Nouvel article",
-    "searchPlaceholder": "Nom ou référence",
+    "searchPlaceholder": "Rechercher",
     "allWarehouses": "Tous les dépôts",
     "empty": {
       "title": "Créez votre premier article",
