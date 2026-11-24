@@ -17,7 +17,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Spinner } from "@/components/ui/spinner"
@@ -28,11 +27,10 @@ import type { StockSearch } from "@/lib/api/vouchers"
 import { useStockExport } from "./use-stock-export"
 
 /**
- * Actions moins fréquentes de « Stock », derrière un seul bouton : inventaire (D32) et export
- * (D38). L'export suit les filtres affichés ; sans stock, il n'est pas proposé.
- * Les rapports s'ouvrent depuis le tableau de bord (D43).
+ * Outils de « Stock » : inventaire (D32) et export (D38). L'export suit les filtres affichés ; sans
+ * stock, il n'est pas proposé. [items] se glissent dans un menu ; [sheets] s'affichent à côté.
  */
-export function StockMoreMenu({
+export function useStockTools({
   search,
   canExport,
 }: {
@@ -45,6 +43,50 @@ export function StockMoreMenu({
   const [starting, setStarting] = useState(false)
   const [history, setHistory] = useState(false)
 
+  const items = (
+    <>
+      {counts && (
+        <DropdownMenuItem onClick={() => setStarting(true)}>
+          <ClipboardListIcon />
+          {t("inventory.start.open")}
+        </DropdownMenuItem>
+      )}
+      <DropdownMenuItem onClick={() => setHistory(true)}>
+        <HistoryIcon />
+        {t("inventory.history.open")}
+      </DropdownMenuItem>
+      {canExport && (
+        <DropdownMenuItem
+          disabled={exporter.busy}
+          onClick={() => void exporter.run()}
+        >
+          <DownloadIcon />
+          {t("reports.exportButton")}
+        </DropdownMenuItem>
+      )}
+    </>
+  )
+  const sheets = (
+    <>
+      {counts && (
+        <StartInventorySheet open={starting} onOpenChange={setStarting} />
+      )}
+      <InventoriesSheet open={history} onOpenChange={setHistory} />
+    </>
+  )
+  return { items, sheets, busy: exporter.busy }
+}
+
+/** Les outils seuls, pour qui consulte le stock sans enregistrer de bon. */
+export function StockMoreMenu({
+  search,
+  canExport,
+}: {
+  search: StockSearch
+  canExport: boolean
+}) {
+  const t = useTranslations()
+  const tools = useStockTools({ search, canExport })
   return (
     <>
       <DropdownMenu>
@@ -57,35 +99,13 @@ export function StockMoreMenu({
             />
           }
         >
-          {exporter.busy ? <Spinner /> : <EllipsisVerticalIcon />}
+          {tools.busy ? <Spinner /> : <EllipsisVerticalIcon />}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60">
-          {counts && (
-            <DropdownMenuItem onClick={() => setStarting(true)}>
-              <ClipboardListIcon />
-              {t("inventory.start.open")}
-            </DropdownMenuItem>
-          )}
-          <DropdownMenuItem onClick={() => setHistory(true)}>
-            <HistoryIcon />
-            {t("inventory.history.open")}
-          </DropdownMenuItem>
-          {canExport && <DropdownMenuSeparator />}
-          {canExport && (
-            <DropdownMenuItem
-              disabled={exporter.busy}
-              onClick={() => void exporter.run()}
-            >
-              <DownloadIcon />
-              {t("reports.exportButton")}
-            </DropdownMenuItem>
-          )}
+          {tools.items}
         </DropdownMenuContent>
       </DropdownMenu>
-      {counts && (
-        <StartInventorySheet open={starting} onOpenChange={setStarting} />
-      )}
-      <InventoriesSheet open={history} onOpenChange={setHistory} />
+      {tools.sheets}
     </>
   )
 }

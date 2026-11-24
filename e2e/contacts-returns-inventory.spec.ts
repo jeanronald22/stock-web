@@ -132,9 +132,7 @@ test("inventaire : comptage à l'aveugle, écart, second comptage, clôture par 
 
   await navigateTo(page, "Stock")
   await dismissTour(page, "Dépôt par dépôt")
-  await page
-    .getByRole("button", { name: "Plus d’actions sur le stock" })
-    .click()
+  await page.getByRole("button", { name: "Autre opération" }).click()
   await page.getByRole("menuitem", { name: "Faire un inventaire" }).click()
   await page
     .getByRole("button", { name: "Ouvrir la feuille de comptage" })

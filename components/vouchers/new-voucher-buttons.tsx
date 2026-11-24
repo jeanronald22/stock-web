@@ -19,7 +19,9 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -33,7 +35,14 @@ import { cn } from "@/lib/utils"
  * Actions de création, communes à la liste et à l'écran vide : réception et sortie, les plus
  * fréquentes, en boutons ; transfert, casse et ajustement dans « Autre opération ».
  */
-export function NewVoucherButtons({ className }: { className?: string }) {
+export function NewVoucherButtons({
+  className,
+  tools,
+}: {
+  className?: string
+  /** Outils de l'écran (inventaire, export), sous les opérations : un seul menu dans l'en-tête. */
+  tools?: React.ReactNode
+}) {
   const t = useTranslations("vouchers")
   const router = useRouter()
   const { can } = useStockAccess()
@@ -130,6 +139,15 @@ export function NewVoucherButtons({ className }: { className?: string }) {
                   hint={t("operations.adjustment")}
                 />
               </DropdownMenuItem>
+            </>
+          )}
+          {tools && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>{t("tools")}</DropdownMenuLabel>
+                {tools}
+              </DropdownMenuGroup>
             </>
           )}
         </DropdownMenuContent>

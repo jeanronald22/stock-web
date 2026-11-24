@@ -189,9 +189,7 @@ test("tableau de bord par rôle, ses filtres et ses rapports (mouvements, casse,
   await navigateTo(page, "Stock")
   await dismissTour(page, "Dépôt par dépôt")
   const stock = page.waitForEvent("download")
-  await page
-    .getByRole("button", { name: "Plus d’actions sur le stock" })
-    .click()
+  await page.getByRole("button", { name: "Autre opération" }).click()
   await expect(page.getByRole("menuitem", { name: "Rapports" })).toHaveCount(0)
   await page.getByRole("menuitem", { name: "Exporter" }).click()
   expect((await stock).suggestedFilename()).toMatch(/^stock-.*\.xlsx$/)

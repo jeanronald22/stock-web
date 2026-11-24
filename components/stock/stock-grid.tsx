@@ -53,7 +53,9 @@ export function StockGrid({
               {quantityLabel(row.item.baseUnit, row.quantity)}
             </p>
             {packs && (
-              <p className="num text-xs text-muted-foreground">{packs}</p>
+              <p className="truncate num text-xs text-muted-foreground">
+                {packs}
+              </p>
             )}
             {alert && (
               <p

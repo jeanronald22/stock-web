@@ -531,7 +531,7 @@
     "title": "Articles",
     "description": "Tout ce que vous stockez, avec ses unités et ses dépôts.",
     "new": "Nouvel article",
-    "searchPlaceholder": "Rechercher un nom ou une référence",
+    "searchPlaceholder": "Rechercher",
     "allWarehouses": "Tous les dépôts",
     "empty": {
       "title": "Créez votre premier article",
@@ -1253,12 +1253,13 @@
         "RESTOCK": "Remis en stock",
         "SCRAP": "Au rebut"
       }
-    }
+    },
+    "tools": "Outils"
   },
   "stock": {
     "title": "Stock",
     "description": "Ce que vous avez, dépôt par dépôt, en temps réel.",
-    "searchPlaceholder": "Rechercher un article",
+    "searchPlaceholder": "Article ou référence",
     "allWarehouses": "Tous les dépôts",
     "table": {
       "item": "Article",

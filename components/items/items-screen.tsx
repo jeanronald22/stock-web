@@ -148,9 +148,10 @@ export function ItemsScreen() {
         actions={
           catalogEmpty ? undefined : manages ? (
             <div className="flex flex-wrap gap-2">
+              {/* Le menu « ⋮ » toujours en dernier, après l'action principale (D58). */}
               <CategoriesSheet />
-              <ItemsMoreMenu />
               {newButton}
+              <ItemsMoreMenu />
             </div>
           ) : (
             <Link
