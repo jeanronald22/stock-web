@@ -27,6 +27,7 @@ export function VoucherHistory({
   allHref,
   empty,
   detail,
+  hideWarehouse = false,
   hrefOf = (voucher) => RecordRoutes.voucher(voucher.id),
 }: {
   title: string
@@ -35,6 +36,8 @@ export function VoucherHistory({
   allHref: string
   empty: string
   detail?: (voucher: VoucherSummary) => React.ReactNode
+  /** Fiche d'un dépôt : son nom n'est pas répété sur chaque bon (un transfert garde son trajet). */
+  hideWarehouse?: boolean
   /** Où mène chaque bon : sa fiche, ou un geste qui en part (retour depuis ce bon). */
   hrefOf?: (voucher: VoucherSummary) => string
 }) {
@@ -46,7 +49,9 @@ export function VoucherHistory({
 
   return (
     <section aria-label={title}>
-      <h2 className="mb-3 text-lg font-semibold">{title}</h2>
+      <h2 className="mb-3 text-base font-semibold tracking-[-0.01em]">
+        {title}
+      </h2>
       {vouchers.isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : rows.length === 0 ? (
@@ -58,25 +63,39 @@ export function VoucherHistory({
           <ul className="divide-y rounded-2xl border">
             {rows.map((voucher) => (
               <li key={voucher.id}>
+                {/* Deux lignes : le bon et son type, puis quand et où ; à droite, ce qui compte ici. */}
                 <Link
                   href={hrefOf(voucher)}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 p-3 transition-colors hover:bg-muted/40"
+                  className="flex items-center gap-3 p-3 transition-colors hover:bg-muted/40"
                 >
-                  <span className="font-mono font-semibold">
-                    {voucher.number}
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="num text-sm font-semibold">
+                        {voucher.number}
+                      </span>
+                      <VoucherTypeBadge type={voucher.type} />
+                      {voucher.hasDiscrepancy && <DiscrepancyBadge />}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[0.8125rem] text-muted-foreground">
+                      {[
+                        format.dateTime(new Date(voucher.occurredAt), {
+                          dateStyle: "medium",
+                        }),
+                        voucher.destination
+                          ? `${voucher.warehouse.name} → ${voucher.destination.name}`
+                          : hideWarehouse
+                            ? null
+                            : voucher.warehouse.name,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
                   </span>
-                  <VoucherTypeBadge type={voucher.type} />
-                  {voucher.hasDiscrepancy && <DiscrepancyBadge />}
-                  <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
-                    {format.dateTime(new Date(voucher.occurredAt), {
-                      dateStyle: "medium",
-                    })}
-                    {" · "}
-                    {voucher.destination
-                      ? `${voucher.warehouse.name} → ${voucher.destination.name}`
-                      : voucher.warehouse.name}
-                  </span>
-                  {detail?.(voucher)}
+                  {detail && (
+                    <span className="max-w-[45%] shrink-0 truncate text-right text-sm">
+                      {detail(voucher)}
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}

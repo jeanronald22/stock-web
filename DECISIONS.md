@@ -631,3 +631,12 @@ Complète D54 (ADR-017).
 - **Suggestions** : dans une nouvelle commande, dès le dépôt choisi, un bandeau « N articles à commander dans ce dépôt » les ajoute en un geste. Retenus : les articles dont le disponible plus ce qui est déjà commandé (commandes passées, pas les brouillons) atteint le seuil ; ceux du fournisseur s'il est choisi. Quantité : jusqu'au stock maximum du dépôt, ou deux fois le seuil sans maximum, arrondie en conditionnements d'achat entiers ; prix : le dernier payé, pour qui voit les coûts.
 - **PDF du bon de commande**, à envoyer au fournisseur : même mise en page que les bons, au nom de l'entreprise ; article, quantité, prix unitaire, montant, total ; « Commandé par » et « Bon pour accord du fournisseur ». Pour qui gère les commandes, une fois passée.
 - **PDF : séparateur des milliers** : la police embarquée n'a pas l'espace fine des nombres en français, qui disparaissait (« 75000 FCFA », « 1270 m ») ; elle devient une espace insécable à l'entrée de chaque document (bons, fiche article, étiquettes).
+
+## D56. Cadre de l'application et dépôts à la charte (2026-11-24)
+
+Première passe écran par écran (D51) : le cadre, la liste des dépôts, leur fiche.
+
+- **Menu** : Opérations (Stock, Bons, Achats), Catalogue (Articles, Contacts), Entreprise (Dépôts, Équipe, Paramètres). Les dépôts quittent le catalogue : ce sont les lieux de l'entreprise. « Commandes » devient **« Achats »**, dans le menu et le titre de l'écran : les commandes clients viendront avec la Facturation. Entrée active : une teinte de la marque, la même en mode sombre (plus d'aplat plein).
+- **Liste des dépôts** : onglets « Actifs N · Archivés N », comme les articles ; une ligne par dépôt (icône neutre, nom, type · ville, nombre d'articles, flèche), deux colonnes au plus pour que les noms restent entiers.
+- **Fiches (composants communs)** : une action principale quand il y en a une (fiche d'un dépôt : « Nouvelle réception »), « Modifier » passe alors en second ; bandeau de résumé à icône neutre, l'appel à agir sous le chiffre sur téléphone ; derniers mouvements sur deux lignes (bon et type, puis date), le tiers à droite.
+- **Fiche d'un dépôt** : valeur de son stock pour qui voit les coûts ; « À commander » avec quantité et état empilés, le nom de l'article entier ; le nom du dépôt n'est plus répété sur chaque bon de son historique.

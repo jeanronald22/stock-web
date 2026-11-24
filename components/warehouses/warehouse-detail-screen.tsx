@@ -44,7 +44,8 @@ import {
 } from "@/lib/api/stock"
 import { useWarehouse, useWarehouseStatus } from "@/lib/api/stock-queries"
 import { useErrorMessage } from "@/lib/api/use-error-message"
-import { useStockPage } from "@/lib/api/voucher-queries"
+import { useStockPage, useStockValue } from "@/lib/api/voucher-queries"
+import { useMoney } from "@/lib/money/use-money"
 import type { StockRow } from "@/lib/api/vouchers"
 import {
   EntryQueryParams,
@@ -128,11 +129,8 @@ function WarehouseDetails({ warehouse }: { warehouse: Warehouse }) {
             search={historySearch}
             empty={t("warehouses.detail.noHistory")}
             allHref={`${Routes.vouchers}?${ListQueryParams.warehouse}=${warehouse.id}`}
-            detail={(voucher) =>
-              voucher.counterparty && (
-                <span className="truncate text-sm">{voucher.counterparty}</span>
-              )
-            }
+            hideWarehouse
+            detail={(voucher) => voucher.counterparty}
           />
         </div>
         <RecordFacts
@@ -171,6 +169,10 @@ function WarehouseSummary({
   const t = useTranslations("warehouses.detail")
   const format = useFormatter()
   const Icon = warehouseKindIcons[warehouse.kind]
+  // Valeur du stock du dépôt, pour qui voit les coûts (ADR-015).
+  const seesCosts = useStockAccess().can(StockPermission.viewCosts)
+  const value = useStockValue([warehouse.id], seesCosts)
+  const { money } = useMoney()
   return (
     <RecordSummary
       label={t("offered")}
@@ -181,7 +183,7 @@ function WarehouseSummary({
         ) : toOrder > 0 ? (
           <Link
             href={`${Routes.stock}?${ListQueryParams.warehouse}=${warehouse.id}&${ListQueryParams.stockAlert}=${StockAlertParam.any}`}
-            className="rounded-xl border border-warning/40 bg-warning-muted/60 px-4 py-2 font-semibold text-warning-muted-foreground transition-colors hover:bg-warning-muted"
+            className="inline-flex h-9 items-center rounded-lg border border-warning/40 bg-warning-muted/60 px-3.5 text-sm font-medium text-warning-muted-foreground transition-colors hover:bg-warning-muted"
           >
             {t("toOrderCount", { count: toOrder })}
           </Link>
@@ -194,14 +196,21 @@ function WarehouseSummary({
         value={format.number(warehouse.itemCount)}
         unit={t("items", { count: warehouse.itemCount })}
       />
-      {warehouse.itemCount > 0 && (
-        <Link
-          href={`${Routes.items}?${ListQueryParams.warehouse}=${warehouse.id}`}
-          className="text-sm font-medium text-primary hover:underline"
-        >
-          {t("seeItems")}
-        </Link>
-      )}
+      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        {warehouse.itemCount > 0 && (
+          <Link
+            href={`${Routes.items}?${ListQueryParams.warehouse}=${warehouse.id}`}
+            className="font-medium text-primary hover:underline"
+          >
+            {t("seeItems")}
+          </Link>
+        )}
+        {value.data && (
+          <span className="text-muted-foreground">
+            {t("stockValue", { amount: money(value.data.value) })}
+          </span>
+        )}
+      </p>
     </RecordSummary>
   )
 }
@@ -221,7 +230,9 @@ function ToOrder({
   if (!rows || rows.length === 0) return null
   return (
     <section aria-label={t("toOrder")}>
-      <h2 className="mb-3 text-lg font-semibold">{t("toOrder")}</h2>
+      <h2 className="mb-3 text-base font-semibold tracking-[-0.01em]">
+        {t("toOrder")}
+      </h2>
       <ul className="divide-y rounded-2xl border">
         {rows.map((row) => {
           const alert = row.alerts.find(
@@ -235,11 +246,11 @@ function ToOrder({
               >
                 <ItemThumb imageUrl={row.item.imageUrl} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">
+                  <span className="block truncate font-medium">
                     {row.item.name}
                   </span>
                   {alert && (
-                    <span className="block text-sm text-muted-foreground">
+                    <span className="block text-[0.8125rem] text-muted-foreground">
                       {t("threshold", {
                         quantity: quantityLabel(
                           row.item.baseUnit,
@@ -249,14 +260,17 @@ function ToOrder({
                     </span>
                   )}
                 </span>
-                <StockStateBadge state={row.state} />
-                <span
-                  className={cn(
-                    "num font-semibold",
-                    row.state === StockState.out && "text-destructive"
-                  )}
-                >
-                  {quantityLabel(row.item.baseUnit, row.quantity)}
+                {/* La quantité et son état empilés : le nom garde sa place sur téléphone. */}
+                <span className="flex shrink-0 flex-col items-end gap-1">
+                  <span
+                    className={cn(
+                      "num text-sm font-semibold",
+                      row.state === StockState.out && "text-destructive"
+                    )}
+                  >
+                    {quantityLabel(row.item.baseUnit, row.quantity)}
+                  </span>
+                  <StockStateBadge state={row.state} />
                 </span>
               </ItemLink>
             </li>
@@ -307,15 +321,19 @@ function WarehouseActions({
     )
   return (
     <RecordActions
+      primary={
+        records
+          ? {
+              icon: ArrowDownToLineIcon,
+              label: t("warehouses.detail.receive"),
+              href: here(Routes.newReceipt),
+            }
+          : undefined
+      }
       editHref={manages ? RecordRoutes.warehouseEdit(warehouse.id) : undefined}
       actions={
         records
           ? [
-              {
-                icon: ArrowDownToLineIcon,
-                label: t("warehouses.detail.receive"),
-                href: here(Routes.newReceipt),
-              },
               {
                 icon: ArrowUpFromLineIcon,
                 label: t("warehouses.detail.issue"),

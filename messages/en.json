@@ -43,7 +43,7 @@
     "settingsRules": "Settings · Work rules",
     "profile": "My profile",
     "inspection": "Returns inspection",
-    "purchaseOrders": "Orders",
+    "purchaseOrders": "Purchasing",
     "newPurchaseOrder": "New order",
     "purchaseOrder": "Purchase order",
     "editPurchaseOrder": "Edit order"
@@ -300,11 +300,11 @@
       "overview": "Overview",
       "operations": "Operations",
       "catalog": "Catalogue",
-      "administration": "Administration"
+      "administration": "Business"
     },
     "contacts": "Contacts",
     "settings": "Settings",
-    "purchaseOrders": "Orders"
+    "purchaseOrders": "Purchasing"
   },
   "workspace": {
     "toggleSidebar": "Show or hide the menu",
@@ -515,10 +515,16 @@
       "kind": "Type",
       "city": "City",
       "address": "Address",
-      "receive": "New receipt in this warehouse",
+      "receive": "New receipt",
       "issue": "New issue from this warehouse",
       "transfer": "Transfer from this warehouse",
-      "seeItems": "See its items"
+      "seeItems": "See its items",
+      "stockValue": "Stock value: {amount}"
+    },
+    "tabs": {
+      "label": "Warehouse status",
+      "active": "Active",
+      "archived": "Archived"
     }
   },
   "items": {
@@ -2879,8 +2885,8 @@
     "phone": "Tel. {phone}"
   },
   "purchaseOrders": {
-    "title": "Orders",
-    "description": "What you order from your suppliers, until delivery.",
+    "title": "Purchasing",
+    "description": "Your supplier purchase orders, until delivery.",
     "new": "New order",
     "lineCount": "{count, plural, one {# item} other {# items}}",
     "tabs": {

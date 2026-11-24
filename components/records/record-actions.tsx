@@ -47,14 +47,18 @@ export type RecordArchive = {
 }
 
 /**
- * Actions d'une fiche, les mêmes partout : « Modifier » en évidence pour qui peut modifier, le reste
- * dans « Autres actions » (bons préremplis, puis archiver ou restaurer).
+ * Actions d'une fiche, les mêmes partout : le geste du quotidien en évidence quand il y en a un (une
+ * réception dans ce dépôt), sinon « Modifier » ; le reste dans « Autres actions » (bons préremplis,
+ * puis archiver ou restaurer). Un seul bouton plein par écran.
  */
 export function RecordActions({
+  primary,
   editHref,
   actions,
   archive,
 }: {
+  /** Le geste le plus fréquent depuis cette fiche ; « Modifier » passe alors en second. */
+  primary?: RecordAction
   editHref?: string
   actions: RecordAction[]
   archive?: RecordArchive
@@ -66,8 +70,19 @@ export function RecordActions({
 
   return (
     <>
+      {primary && (
+        <Link href={primary.href} className={buttonVariants()}>
+          <primary.icon />
+          {primary.label}
+        </Link>
+      )}
       {editHref && (
-        <Link href={editHref} className={buttonVariants()}>
+        <Link
+          href={editHref}
+          className={buttonVariants({
+            variant: primary ? "outline" : "default",
+          })}
+        >
           <PencilIcon />
           {t("edit")}
         </Link>
