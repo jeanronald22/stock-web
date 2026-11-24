@@ -531,7 +531,7 @@
     "title": "Items",
     "description": "Everything you stock, with its units and depots.",
     "new": "New item",
-    "searchPlaceholder": "Search a name or reference",
+    "searchPlaceholder": "Name or reference",
     "allWarehouses": "All depots",
     "empty": {
       "title": "Create your first item",
@@ -1253,12 +1253,13 @@
         "RESTOCK": "Restocked",
         "SCRAP": "Scrapped"
       }
-    }
+    },
+    "tools": "Tools"
   },
   "stock": {
     "title": "Stock",
     "description": "What you have, depot by depot, in real time.",
-    "searchPlaceholder": "Search an item",
+    "searchPlaceholder": "Item or reference",
     "allWarehouses": "All depots",
     "table": {
       "item": "Item",

@@ -39,7 +39,11 @@ import { cn } from "@/lib/utils"
 
 import { StockGrid } from "./stock-grid"
 import { StockLevelTabs } from "./stock-level-tabs"
-import { StockMoreMenu } from "./stock-more-menu"
+import { useStockAccess } from "@/components/workspace/stock-access"
+import { StockPermission } from "@/lib/api/stock"
+import type { StockSearch } from "@/lib/api/vouchers"
+
+import { StockMoreMenu, useStockTools } from "./stock-more-menu"
 import { StockTable } from "./stock-table"
 
 const SEARCH_DELAY_MS = 300
@@ -92,12 +96,7 @@ export function StockScreen() {
       <PageHeader
         title={t("title")}
         description={t("description")}
-        actions={
-          <div className="flex w-full gap-2 sm:w-auto">
-            <NewVoucherButtons />
-            <StockMoreMenu search={search} canExport={!empty} />
-          </div>
-        }
+        actions={<StockHeaderActions search={search} canExport={!empty} />}
       />
       <OpenInventories />
       <HeldStockBanner className="mt-3" />
@@ -190,5 +189,27 @@ export function StockScreen() {
         </>
       )}
     </PageBody>
+  )
+}
+
+/**
+ * Un seul menu dans l'en-tête : les outils (inventaire, export) rejoignent « Autre opération » ;
+ * qui consulte sans enregistrer de bon garde un menu d'outils à lui.
+ */
+function StockHeaderActions({
+  search,
+  canExport,
+}: {
+  search: StockSearch
+  canExport: boolean
+}) {
+  const records = useStockAccess().can(StockPermission.recordMovements)
+  const tools = useStockTools({ search, canExport })
+  if (!records) return <StockMoreMenu search={search} canExport={canExport} />
+  return (
+    <>
+      <NewVoucherButtons tools={tools.items} />
+      {tools.sheets}
+    </>
   )
 }

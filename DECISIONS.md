@@ -650,3 +650,12 @@ Suite de la passe écran par écran (D51, D56), rubrique Entreprise.
 - **Notifications** : la phrase d'introduction dit une fois « à l'adresse de votre compte » ; chaque type n'a plus que « Par e-mail » à côté de son interrupteur.
 - **Vérification de l'entreprise** : liens de la liste soulignés finement.
 - **Mode sombre, partout** : un texte vert (lien, initiales, chiffre) passe au vert clair de la barre latérale ; les boutons gardent le vert de la marque.
+
+## D58. Écran Stock à la charte (2026-11-24)
+
+Suite de la passe écran par écran (D51), rubrique Opérations.
+
+- **Un seul menu dans l'en-tête** : les outils (faire un inventaire, inventaires passés, exporter) rejoignent « Autre opération », sous une section « Outils ». Trois commandes au lieu de quatre (« Nouvelle réception », « Nouvelle sortie », « Autre opération »). Qui consulte sans enregistrer de bon garde un menu d'outils à lui.
+- **Filtres** de la barre à 240 px : « Toutes les catégories » ne se coupe plus.
+- **Recherche** : « Article ou référence » (Stock), « Nom ou référence » (Articles), lisibles en entier sur téléphone.
+- **Cartes** : le détail des conditionnements tient sur une ligne ; les quantités s'alignent d'une carte à l'autre.

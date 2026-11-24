@@ -95,7 +95,7 @@ export function FilterBar({
       </Button>
 
       {inline ? (
-        <div className="hidden sm:contents sm:*:w-52">{children}</div>
+        <div className="hidden sm:contents sm:*:w-60">{children}</div>
       ) : (
         <Popover>
           <PopoverTrigger
