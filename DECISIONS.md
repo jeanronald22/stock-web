@@ -669,3 +669,13 @@ Suite de la passe écran par écran (D51), rubrique Opérations.
 - **Liste, tableau sans débordement** : le fournisseur ou client passe sous le dépôt, en gris ; la colonne « Validé par » ne sort plus du cadre à côté du menu. Sur téléphone, la liste en cartes n'affiche plus d'en-tête « Numéro » seul.
 - **Fiche, montants sur téléphone** : la colonne « Montant » ne tenait pas et le total restait vide. Le montant de chaque ligne passe sous sa quantité ; le total s'affiche en entier. Les noms d'articles passent à la ligne.
 - **Fiche, informations** : chaque information prend la largeur de son contenu (« Câblerie du Cameroun » sur une ligne).
+
+## D60. Achats à la charte (2026-11-24)
+
+Suite de la passe écran par écran (D51), rubrique Opérations.
+
+- **Ordre des actions d'un en-tête, précisé** : l'action principale d'abord, puis les secondaires, puis « ⋮ » toujours en dernier. C'est ce que font déjà Stock, Bons et toutes les fiches (`RecordActions`) ; la règle de D58 (principale après les secondaires) les contredisait. Articles : « Nouvel article », « Catégories », « ⋮ ».
+- **Fiche commande** : « Annuler la commande » et « Solder » passent dans « ⋮ », confirmés (action rare, sans retour, qui n'a pas à peser autant que « Réceptionner »). En-tête : « Réceptionner », « PDF », « ⋮ ».
+- **Fiche commande, téléphone** : le tableau ne montre que l'article et le reste à livrer, la quantité commandée dessous (« sur 3 m ») ; il ne déborde plus.
+- **Fiche commande** : informations à la largeur de leur contenu et ligne du montant à la taille du tableau, comme la fiche d'un bon.
+- **Liste des commandes** : les onglets utilisent `StatusTabs` (ils étaient recopiés à la main) ; sur téléphone ils défilent au lieu de passer à la ligne.

@@ -2961,7 +2961,8 @@
       "received": "Received",
       "remaining": "Still to deliver",
       "receipts": "Receipts",
-      "overReceived": "The supplier delivered more than ordered on at least one line."
+      "overReceived": "The supplier delivered more than ordered on at least one line.",
+      "orderedOf": "of {quantity}"
     },
     "actions": {
       "receive": "Receive",
@@ -2996,6 +2997,7 @@
       "orderedBy": "Ordered by",
       "supplierAgreement": "Supplier approval",
       "footer": "Purchase order issued on {date}"
-    }
+    },
+    "tabsLabel": "Order status"
   }
 }

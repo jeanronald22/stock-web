@@ -1,13 +1,16 @@
 "use client"
 
 import {
+  EllipsisVerticalIcon,
   FileDownIcon,
   PackageCheckIcon,
   PencilIcon,
   SendIcon,
+  XCircleIcon,
 } from "lucide-react"
 import Link from "next/link"
 import { useFormatter, useTranslations } from "next-intl"
+import { useState } from "react"
 import { toast } from "sonner"
 
 import { EmptyState } from "@/components/catalog/empty-state"
@@ -23,9 +26,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -103,6 +111,14 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
     covers(order.warehouse.id) &&
     receivableStatuses.has(order.status)
   const showCosts = order.lines.some((line) => line.unitCost !== null)
+  /** Annuler tant que rien n'est reçu ; une commande en partie livrée se solde (ADR-007). */
+  const ending =
+    order.status === PurchaseOrderStatus.draft ||
+    order.status === PurchaseOrderStatus.ordered
+      ? "cancel"
+      : order.status === PurchaseOrderStatus.partiallyReceived
+        ? "close"
+        : null
 
   const run = (kind: "place" | "cancel" | "close") =>
     action.mutate(
@@ -168,30 +184,19 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
                 </Link>
               </>
             )}
-            {manages &&
-              (order.status === PurchaseOrderStatus.draft ||
-                order.status === PurchaseOrderStatus.ordered) && (
-                <Confirm
-                  label={t("purchaseOrders.actions.cancel")}
-                  title={t("purchaseOrders.actions.cancelTitle")}
-                  description={t("purchaseOrders.actions.cancelDescription")}
-                  onConfirm={() => run("cancel")}
-                />
-              )}
-            {manages &&
-              order.status === PurchaseOrderStatus.partiallyReceived && (
-                <Confirm
-                  label={t("purchaseOrders.actions.close")}
-                  title={t("purchaseOrders.actions.closeTitle")}
-                  description={t("purchaseOrders.actions.closeDescription")}
-                  onConfirm={() => run("close")}
-                />
-              )}
+            {manages && ending && (
+              <EndMenu
+                label={t(`purchaseOrders.actions.${ending}`)}
+                title={t(`purchaseOrders.actions.${ending}Title`)}
+                description={t(`purchaseOrders.actions.${ending}Description`)}
+                onConfirm={() => run(ending)}
+              />
+            )}
           </>
         }
       />
 
-      <dl className="mt-6 grid gap-x-8 gap-y-4 rounded-2xl border p-5 sm:grid-cols-3">
+      <dl className="mt-6 grid gap-4 rounded-2xl border p-5 sm:grid-cols-3 lg:flex lg:flex-wrap lg:gap-x-12">
         <Fact label={t("purchaseOrders.form.supplier")}>
           {order.supplier.name}
         </Fact>
@@ -216,7 +221,7 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
               <TableHead className="pl-4">
                 {t("vouchers.detail.item")}
               </TableHead>
-              <TableHead className="text-right">
+              <TableHead className="hidden text-right sm:table-cell">
                 {t("purchaseOrders.detail.ordered")}
               </TableHead>
               <TableHead className="hidden text-right sm:table-cell">
@@ -235,7 +240,7 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
           <TableBody>
             {order.lines.map((line) => (
               <TableRow key={line.position}>
-                <TableCell className="py-3 pl-4">
+                <TableCell className="py-3 pl-4 whitespace-normal">
                   <span className="flex items-center gap-3">
                     <ItemThumb imageUrl={line.item.imageUrl} />
                     <span className="min-w-0">
@@ -254,7 +259,7 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
                     </span>
                   </span>
                 </TableCell>
-                <TableCell className="text-right num">
+                <TableCell className="hidden text-right num sm:table-cell">
                   {quantityLabel(line.item.baseUnit, line.quantity)}
                 </TableCell>
                 <TableCell className="hidden text-right num sm:table-cell">
@@ -268,6 +273,15 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
                   )}
                 >
                   {quantityLabel(line.item.baseUnit, line.remaining)}
+                  {/* Téléphone : le reste à livrer seul en colonne, le commandé dessous. */}
+                  <span className="block text-xs font-normal text-muted-foreground sm:hidden">
+                    {t("purchaseOrders.detail.orderedOf", {
+                      quantity: quantityLabel(
+                        line.item.baseUnit,
+                        line.quantity
+                      ),
+                    })}
+                  </span>
                 </TableCell>
                 {showCosts && (
                   <TableCell className="hidden pr-4 text-right num md:table-cell">
@@ -296,7 +310,7 @@ function PurchaseOrderDetails({ order }: { order: PurchaseOrder }) {
           </TableBody>
         </Table>
         {order.total !== null && (
-          <div className="flex items-baseline justify-between border-t bg-muted/40 px-4 py-3">
+          <div className="flex items-baseline justify-between border-t bg-muted/40 px-4 py-3 text-sm">
             <span className="font-medium">
               {t("purchaseOrders.form.total")}
             </span>
@@ -354,7 +368,8 @@ function Fact({
   )
 }
 
-function Confirm({
+/** Annuler ou solder : rare et sans retour, donc dans « ⋮ » et confirmé. */
+function EndMenu({
   label,
   title,
   description,
@@ -365,22 +380,46 @@ function Confirm({
   description: string
   onConfirm: () => void
 }) {
-  const t = useTranslations("common")
+  const t = useTranslations()
+  const [confirming, setConfirming] = useState(false)
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline">{label}</Button>} />
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-          <AlertDialogCancel variant="destructive" onClick={onConfirm}>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label={t("records.more")}
+            />
+          }
+        >
+          <EllipsisVerticalIcon />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuItem
+            variant="destructive"
+            onClick={() => setConfirming(true)}
+          >
+            <XCircleIcon />
             {label}
-          </AlertDialogCancel>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{title}</AlertDialogTitle>
+            <AlertDialogDescription>{description}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel variant="destructive" onClick={onConfirm}>
+              {label}
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }
