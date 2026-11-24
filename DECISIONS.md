@@ -640,3 +640,13 @@ Première passe écran par écran (D51) : le cadre, la liste des dépôts, leur 
 - **Liste des dépôts** : onglets « Actifs N · Archivés N », comme les articles ; une ligne par dépôt (icône neutre, nom, type · ville, nombre d'articles, flèche), deux colonnes au plus pour que les noms restent entiers.
 - **Fiches (composants communs)** : une action principale quand il y en a une (fiche d'un dépôt : « Nouvelle réception »), « Modifier » passe alors en second ; bandeau de résumé à icône neutre, l'appel à agir sous le chiffre sur téléphone ; derniers mouvements sur deux lignes (bon et type, puis date), le tiers à droite.
 - **Fiche d'un dépôt** : valeur de son stock pour qui voit les coûts ; « À commander » avec quantité et état empilés, le nom de l'article entier ; le nom du dépôt n'est plus répété sur chaque bon de son historique.
+
+## D57. Équipe et paramètres à la charte (2026-11-24)
+
+Suite de la passe écran par écran (D51, D56), rubrique Entreprise.
+
+- **Équipe** : « Inviter » toujours en haut à droite, comme les autres listes. Le propriétaire seul : un encart compact (à quoi sert l'équipe, lien d'invitation) au lieu d'une grande illustration sous un tableau d'une ligne.
+- **Règles de travail** : un seul mode d'enregistrement, immédiat, comme l'interrupteur de validation des sorties ; le délai d'antidatage s'enregistre en quittant le champ ou par Entrée (plus de bouton à part).
+- **Notifications** : la phrase d'introduction dit une fois « à l'adresse de votre compte » ; chaque type n'a plus que « Par e-mail » à côté de son interrupteur.
+- **Vérification de l'entreprise** : liens de la liste soulignés finement.
+- **Mode sombre, partout** : un texte vert (lien, initiales, chiffre) passe au vert clair de la barre latérale ; les boutons gardent le vert de la marque.

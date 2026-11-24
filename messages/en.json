@@ -1596,8 +1596,8 @@
       "description": "Stock alerts and team news will show up here."
     },
     "settingsTitle": "Notifications",
-    "settingsDescription": "Every notice always shows in the app. Choose which ones you also receive by email.",
-    "email": "Also receive by email",
+    "settingsDescription": "Every notice always shows in the app. Choose which ones you also receive by email, at your account address.",
+    "email": "By email",
     "emailHint": "At your account address.",
     "emailOn": "Email on.",
     "emailOff": "Email off.",
