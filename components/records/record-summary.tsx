@@ -26,7 +26,7 @@ export function RecordSummary({
     <section
       aria-label={label}
       className={cn(
-        "mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 border-b pb-6 sm:gap-x-8",
+        "mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 border-b pb-6 sm:gap-x-8",
         className
       )}
     >
@@ -35,7 +35,8 @@ export function RecordSummary({
         <p className="label-caps">{label}</p>
         {children}
       </div>
-      {aside}
+      {/* Sur téléphone, l'appel passe sous le chiffre plutôt que de l'écraser. */}
+      {aside && <div className="w-full sm:w-auto">{aside}</div>}
     </section>
   )
 }
@@ -43,10 +44,10 @@ export function RecordSummary({
 export function RecordSummaryIcon({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
-      className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary sm:size-20"
+      className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground sm:size-16"
       aria-hidden
     >
-      <Icon className="size-7 sm:size-8" />
+      <Icon className="size-6 sm:size-7" />
     </span>
   )
 }

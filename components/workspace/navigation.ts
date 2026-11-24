@@ -106,11 +106,12 @@ export const workspaceNavigation: readonly NavigationEntry[] = [
     section: "catalog",
     alsoActiveOn: [Routes.customers],
   },
+  // Les lieux de l'entreprise, avec son équipe et ses réglages : ce ne sont pas des articles.
   {
     href: Routes.warehouses,
     icon: WarehouseIcon,
     label: "warehouses",
-    section: "catalog",
+    section: "administration",
   },
   {
     href: Routes.team,

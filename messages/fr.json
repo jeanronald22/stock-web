@@ -43,7 +43,7 @@
     "settingsRules": "Paramètres · Règles de travail",
     "profile": "Mon profil",
     "inspection": "Contrôle des retours",
-    "purchaseOrders": "Commandes",
+    "purchaseOrders": "Achats",
     "newPurchaseOrder": "Nouvelle commande",
     "purchaseOrder": "Bon de commande",
     "editPurchaseOrder": "Modifier la commande"
@@ -300,11 +300,11 @@
       "overview": "Vue d’ensemble",
       "operations": "Opérations",
       "catalog": "Catalogue",
-      "administration": "Administration"
+      "administration": "Entreprise"
     },
     "contacts": "Contacts",
     "settings": "Paramètres",
-    "purchaseOrders": "Commandes"
+    "purchaseOrders": "Achats"
   },
   "workspace": {
     "toggleSidebar": "Afficher ou masquer le menu",
@@ -515,10 +515,16 @@
       "kind": "Type",
       "city": "Ville",
       "address": "Adresse",
-      "receive": "Nouvelle réception dans ce dépôt",
+      "receive": "Nouvelle réception",
       "issue": "Nouvelle sortie de ce dépôt",
       "transfer": "Transfert depuis ce dépôt",
-      "seeItems": "Voir ses articles"
+      "seeItems": "Voir ses articles",
+      "stockValue": "Valeur du stock : {amount}"
+    },
+    "tabs": {
+      "label": "État des dépôts",
+      "active": "Actifs",
+      "archived": "Archivés"
     }
   },
   "items": {
@@ -2879,8 +2885,8 @@
     "phone": "Tél. {phone}"
   },
   "purchaseOrders": {
-    "title": "Commandes",
-    "description": "Ce que vous commandez à vos fournisseurs, jusqu’à la livraison.",
+    "title": "Achats",
+    "description": "Vos bons de commande fournisseurs, jusqu’à la livraison.",
     "new": "Nouvelle commande",
     "lineCount": "{count, plural, one {# article} other {# articles}}",
     "tabs": {
