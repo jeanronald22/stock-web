@@ -107,14 +107,11 @@ export function TeamScreen() {
 
   const members = team.data?.members ?? []
   const invitations = team.data?.invitations ?? []
-  // Seul le propriétaire, aucune invitation : l'écran vide porte l'action.
+  // Seul le propriétaire, aucune invitation : un encart dit à quoi sert l'équipe.
   const alone =
     team.isSuccess && members.length <= 1 && invitations.length === 0
   const inviteButton = (
-    <Link
-      href={Routes.newInvitation}
-      className={buttonVariants({ size: "lg" })}
-    >
+    <Link href={Routes.newInvitation} className={buttonVariants()}>
       <UserPlusIcon />
       {t("invite.open")}
     </Link>
@@ -125,10 +122,10 @@ export function TeamScreen() {
       <PageHeader
         title={t("title")}
         description={t("description")}
-        actions={alone ? undefined : inviteButton}
+        actions={inviteButton}
       />
       <>
-        <div className="mt-8 overflow-hidden rounded-2xl border">
+        <div className="mt-6 overflow-hidden rounded-2xl border">
           {team.isPending ? (
             <ItemsTableSkeleton rows={SKELETON_ROWS} />
           ) : (
@@ -159,19 +156,33 @@ export function TeamScreen() {
         </div>
 
         {alone && (
-          <div className="mt-6 rounded-2xl border border-dashed">
-            <EmptyState
-              illustration={<TeamScene />}
-              title={t("empty.title")}
-              description={t("empty.description")}
-              action={inviteButton}
-            />
+          <div className="mt-4 flex items-start gap-3 rounded-xl border border-dashed p-4">
+            <span
+              className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"
+              aria-hidden
+            >
+              <UserPlusIcon className="size-4" />
+            </span>
+            <div className="min-w-0 text-sm">
+              <p className="font-medium">{t("empty.title")}</p>
+              <p className="mt-0.5 text-pretty text-muted-foreground">
+                {t("empty.description")}{" "}
+                <Link
+                  href={Routes.newInvitation}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {t("invite.open")}
+                </Link>
+              </p>
+            </div>
           </div>
         )}
 
         {invitations.length > 0 && (
           <section className="mt-10">
-            <h2 className="mb-3 text-lg font-semibold">{t("invitations")}</h2>
+            <h2 className="mb-3 text-base font-semibold tracking-[-0.01em]">
+              {t("invitations")}
+            </h2>
             <div className="overflow-hidden rounded-2xl border">
               <Table>
                 <TableHeader className="bg-muted/40">

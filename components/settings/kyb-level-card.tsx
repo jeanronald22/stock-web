@@ -154,7 +154,7 @@ export function KybLevelCard({ company }: { company: Company }) {
                     ) : (
                       <a
                         href={`#${REQUIREMENT_ANCHORS[requirement]}`}
-                        className="font-medium underline underline-offset-4"
+                        className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-current"
                       >
                         {t(`requirements.${requirement}`)}
                       </a>

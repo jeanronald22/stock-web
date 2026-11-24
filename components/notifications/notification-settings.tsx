@@ -4,12 +4,7 @@ import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 
 import { FormSection } from "@/components/catalog/form-section"
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-} from "@/components/ui/field"
+import { Field, FieldContent, FieldLabel } from "@/components/ui/field"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { SettingsLead } from "@/components/settings/settings-shell"
@@ -46,7 +41,6 @@ export function NotificationSettings() {
               <Field orientation="horizontal">
                 <FieldContent>
                   <FieldLabel htmlFor={id}>{t("email")}</FieldLabel>
-                  <FieldDescription>{t("emailHint")}</FieldDescription>
                 </FieldContent>
                 <Switch
                   id={id}

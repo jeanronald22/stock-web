@@ -202,6 +202,16 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/*
+ * Charte d'interface (D51, couleurs) : en mode sombre, le vert de la marque reste celui des boutons,
+ * mais un texte vert (lien, initiales, chiffre) passe au vert clair, lisible sur fond foncé.
+ */
+@layer utilities {
+  .dark .text-primary {
+    color: var(--sidebar-primary);
+  }
+}
+
 /* Charte (04, Typographie) : Inter pour lire, Geist Mono pour compter. Quantités, références, numéros. */
 @utility num {
   font-family: var(--font-mono);

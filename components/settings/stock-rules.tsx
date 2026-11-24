@@ -5,7 +5,6 @@ import { useState, type FormEvent } from "react"
 import { toast } from "sonner"
 
 import { FormSection } from "@/components/catalog/form-section"
-import { Button } from "@/components/ui/button"
 import {
   Field,
   FieldContent,
@@ -91,9 +90,10 @@ function BackdateField({ saved }: { saved: number }) {
   const invalid =
     value === null || value < BackdateLimits.min || value > BackdateLimits.max
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    if (invalid || value === saved) return
+  // Comme l'interrupteur au-dessus : enregistré dès qu'on quitte le champ ou qu'on valide (Entrée).
+  const submit = (event?: FormEvent) => {
+    event?.preventDefault()
+    if (invalid || value === saved || save.isPending) return
     save.mutate(
       { backdateDays: value },
       {
@@ -114,9 +114,14 @@ function BackdateField({ saved }: { saved: number }) {
             value={text}
             aria-invalid={invalid}
             onChange={(event) => setText(event.target.value)}
+            onBlur={() => submit()}
           />
           <InputGroupAddon align="inline-end">
-            <InputGroupText>{t("backdateUnit")}</InputGroupText>
+            {save.isPending ? (
+              <Spinner />
+            ) : (
+              <InputGroupText>{t("backdateUnit")}</InputGroupText>
+            )}
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription>{t("backdateWho")}</FieldDescription>
@@ -133,14 +138,6 @@ function BackdateField({ saved }: { saved: number }) {
           ]}
         />
       </Field>
-      <Button
-        type="submit"
-        variant="outline"
-        disabled={invalid || value === saved || save.isPending}
-      >
-        {save.isPending && <Spinner data-icon="inline-start" />}
-        {t("backdateSave")}
-      </Button>
     </form>
   )
 }
