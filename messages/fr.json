@@ -874,7 +874,6 @@
       "number": "Numéro",
       "date": "Date",
       "warehouse": "Dépôt",
-      "counterparty": "Fournisseur ou client",
       "lines": "Articles",
       "createdBy": "Validé par",
       "type": "Type"
@@ -1086,10 +1085,10 @@
       "receipts": "Réceptions",
       "issues": "Sorties",
       "transfers": "Transferts",
-      "inTransit": "Transferts en route",
+      "inTransit": "En route",
       "damages": "Casses",
       "adjustments": "Ajustements",
-      "discrepancies": "Réceptions avec écart",
+      "discrepancies": "Avec écart",
       "returns": "Retours"
     },
     "transferState": {

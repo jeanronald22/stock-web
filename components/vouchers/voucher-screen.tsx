@@ -266,7 +266,7 @@ export function VoucherScreen() {
           </>
         }
       />
-      <dl className="mt-8 grid gap-4 rounded-2xl border p-5 sm:grid-cols-2 lg:grid-cols-5">
+      <dl className="mt-8 grid gap-4 rounded-2xl border p-5 sm:grid-cols-2 lg:flex lg:flex-wrap lg:gap-x-12">
         {facts.map((fact) => (
           <div key={fact.label}>
             <dt className="label-caps">{fact.label}</dt>
@@ -317,12 +317,12 @@ export function VoucherScreen() {
                 </TableHead>
               )}
               <TableHead
-                className={showCosts ? "text-right" : "pr-4 text-right"}
+                className={cn("text-right", showCosts ? "max-sm:pr-4" : "pr-4")}
               >
                 {t("vouchers.detail.quantity")}
               </TableHead>
               {showCosts && (
-                <TableHead className="pr-4 text-right">
+                <TableHead className="hidden pr-4 text-right sm:table-cell">
                   {t("vouchers.detail.amount")}
                 </TableHead>
               )}
@@ -331,7 +331,7 @@ export function VoucherScreen() {
           <TableBody>
             {data.lines.map((line, index) => (
               <TableRow key={`${line.itemId}-${index}`}>
-                <TableCell className="py-3 pl-4">
+                <TableCell className="py-3 pl-4 whitespace-normal">
                   <div className="flex items-center gap-3">
                     <ItemThumb imageUrl={line.itemImageUrl} />
                     <div className="min-w-0">
@@ -382,7 +382,7 @@ export function VoucherScreen() {
                 <TableCell
                   className={cn(
                     "text-right num font-semibold",
-                    !showCosts && "pr-4"
+                    showCosts ? "max-sm:pr-4" : "pr-4"
                   )}
                 >
                   {line.decision && (
@@ -424,9 +424,15 @@ export function VoucherScreen() {
                         </p>
                       )
                     ))}
+                  {/* Téléphone : le montant passe sous la quantité, la colonne ne tiendrait pas. */}
+                  {showCosts && line.unitCost != null && (
+                    <p className="text-xs font-normal text-muted-foreground sm:hidden">
+                      {money(amountOf(line)!)}
+                    </p>
+                  )}
                 </TableCell>
                 {showCosts && (
-                  <TableCell className="pr-4 text-right num">
+                  <TableCell className="hidden pr-4 text-right num sm:table-cell">
                     {line.unitCost != null ? (
                       <>
                         <span className="font-semibold">
@@ -454,7 +460,17 @@ export function VoucherScreen() {
           </TableBody>
           {showCosts && (
             <TableFooter className="bg-muted/40">
-              <TableRow className="hover:bg-transparent">
+              <TableRow className="hover:bg-transparent sm:hidden">
+                <TableCell colSpan={2} className="px-4">
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className="font-medium">
+                      {t("vouchers.detail.total")}
+                    </span>
+                    <span className="num font-semibold">{money(total)}</span>
+                  </span>
+                </TableCell>
+              </TableRow>
+              <TableRow className="hidden hover:bg-transparent sm:table-row">
                 <TableCell
                   colSpan={2 + (showBatch ? 1 : 0) + (showEntered ? 1 : 0)}
                   className="pl-4 font-medium"

@@ -63,7 +63,7 @@ export function VouchersTable({
 
   return (
     <Table className={cn("transition-opacity", stale && "opacity-60")}>
-      <TableHeader className="bg-muted/40">
+      <TableHeader className="hidden bg-muted/40 md:table-header-group">
         <TableRow className="hover:bg-transparent">
           <TableHead className="pl-4">{t("table.number")}</TableHead>
           <TableHead className="hidden md:table-cell">
@@ -74,9 +74,6 @@ export function VouchersTable({
           </TableHead>
           <TableHead className="hidden lg:table-cell">
             {t("table.warehouse")}
-          </TableHead>
-          <TableHead className="hidden xl:table-cell">
-            {t("table.counterparty")}
           </TableHead>
           <TableHead className="hidden text-right lg:table-cell">
             {t("table.lines")}
@@ -121,12 +118,13 @@ export function VouchersTable({
                 {warehouseLabel(voucher)}
               </p>
             </TableCell>
-            <TableCell className="hidden lg:table-cell">
+            {/* Fournisseur ou client sous le dépôt : une colonne de moins, le tableau tient à côté du menu. */}
+            <TableCell className="hidden max-w-64 lg:table-cell">
               {warehouseLabel(voucher)}
-            </TableCell>
-            <TableCell className="hidden xl:table-cell">
-              {voucher.counterparty ?? (
-                <span className="text-muted-foreground">—</span>
+              {voucher.counterparty && (
+                <p className="truncate text-xs text-muted-foreground">
+                  {voucher.counterparty}
+                </p>
               )}
             </TableCell>
             <TableCell className="hidden text-right num lg:table-cell">

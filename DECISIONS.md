@@ -660,3 +660,12 @@ Suite de la passe écran par écran (D51), rubrique Opérations.
 - **Recherche** : « Article ou référence » (Stock), « Nom ou référence » (Articles), lisibles en entier sur téléphone.
 - **Cartes** : le détail des conditionnements tient sur une ligne ; les quantités s'alignent d'une carte à l'autre.
 - **Ordre des actions d'un en-tête** (règle ajoutée à la charte) : boutons secondaires, action principale, puis le menu « ⋮ » toujours en dernier. Articles : « Catégories », « Nouvel article », « ⋮ » (le menu était entre les deux). Recherche des articles : « Rechercher », entière sur téléphone malgré les boutons de la barre.
+
+## D59. Bons à la charte (2026-11-24)
+
+Suite de la passe écran par écran (D51), rubrique Opérations.
+
+- **Liste, onglets sur une ligne** : « En route » et « Avec écart » au lieu de « Transferts en route » et « Réceptions avec écart » (le contexte « Bons » suffit).
+- **Liste, tableau sans débordement** : le fournisseur ou client passe sous le dépôt, en gris ; la colonne « Validé par » ne sort plus du cadre à côté du menu. Sur téléphone, la liste en cartes n'affiche plus d'en-tête « Numéro » seul.
+- **Fiche, montants sur téléphone** : la colonne « Montant » ne tenait pas et le total restait vide. Le montant de chaque ligne passe sous sa quantité ; le total s'affiche en entier. Les noms d'articles passent à la ligne.
+- **Fiche, informations** : chaque information prend la largeur de son contenu (« Câblerie du Cameroun » sur une ligne).

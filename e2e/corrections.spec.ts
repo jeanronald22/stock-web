@@ -220,7 +220,7 @@ test("réception comparée au bon de livraison : l'écart se voit et se retrouve
   ).toBeVisible()
 
   await navigateTo(page, "Bons")
-  await page.getByRole("button", { name: /^Réceptions avec écart/ }).click()
+  await page.getByRole("button", { name: /^Avec écart/ }).click()
   const rows = page.getByRole("row").filter({ hasText: `REC-${year}-` })
   await expect(rows).toHaveCount(1)
   await expect(rows).toContainText("Écart")
