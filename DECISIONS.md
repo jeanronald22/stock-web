@@ -679,3 +679,12 @@ Suite de la passe écran par écran (D51), rubrique Opérations.
 - **Fiche commande, téléphone** : le tableau ne montre que l'article et le reste à livrer, la quantité commandée dessous (« sur 3 m ») ; il ne déborde plus.
 - **Fiche commande** : informations à la largeur de leur contenu et ligne du montant à la taille du tableau, comme la fiche d'un bon.
 - **Liste des commandes** : les onglets utilisent `StatusTabs` (ils étaient recopiés à la main) ; sur téléphone ils défilent au lieu de passer à la ligne.
+
+## D61. Présentation aux investisseurs, temporaire (2026-11-26)
+
+Une présentation à l'écran pour les premiers investisseurs, servie par l'application le temps de la levée, puis supprimée.
+
+- **Où** : la route publique `/presentation`, hors des moteurs de recherche (`robots: noindex`). Tout tient dans `app/presentation` (contenu dans `_content/deck-content.ts`, une diapositive par composant) et `public/presentation` (captures, vidéos). On la supprime d'un bloc avec la route et l'exclusion du service worker (`app/serwist/[path]/route.ts`).
+- **Forme** : une diapositive par écran, aimantée au défilement et pilotée au clavier sur ordinateur (flèches, espace, Début, Fin), plein écran ; l'adresse suit la diapositive pour partager un lien précis. Sur téléphone, elle se lit comme un document. Impression : une diapositive par page.
+- **Démonstrations** : une vidéo muette par fonctionnalité, tournée sur les écrans réels avec les données de démonstration (projet Remotion `video/`, hors dépôt). Elle ne se charge qu'à l'écran (`preload="none"`), ne joue pas avec « réduire les animations » et s'agrandit en plein écran pour lire l'interface. Vidéos en 1080p (H.264, environ 3 Mo chacune) ; gardées hors du préchargement hors ligne, comme les captures.
+- **Contenu à compléter** : les chiffres non sourcés (taille du marché en FCFA, prix, concurrents locaux, pilotes, équipe, montant et usage des fonds, contact) sont marqués « À compléter » à l'écran plutôt qu'inventés.
