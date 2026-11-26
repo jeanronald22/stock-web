@@ -1,9 +1,7 @@
 /**
- * Textes de la présentation aux investisseurs (D61). Les espaces insécables du français sont écrits
- * en échappement :   avant « ? ! : ; » et   entre les milliers.
- *
- * Ce qui reste à fournir par l'équipe est écrit en `todo` : la page l'affiche comme un repère
- * visible, à remplacer avant d'envoyer la présentation.
+ * Textes de la présentation de Kreskala (D61). Les espaces insécables du français y sont écrits tels
+ * quels (U+00A0 avant « ? ! : ; », U+202F entre les milliers). Aucun chiffre sans source : la vision
+ * s'appuie sur les décisions du produit (DECISIONS.md), le marché sur des sources citées.
  */
 
 export const DECK_MEDIA_ROOT = "/presentation"
@@ -187,12 +185,6 @@ export const MARKET = {
     { label: "INS, 3e recensement général des entreprises (RGE-3, 2023), cité par EcoMatin", href: "https://ecomatin.net/cameroun-les-cinq-lecons-du-recensement-general-des-entreprises" },
     { label: "Gouvernement du Cameroun, cité par EcoMatin", href: "https://ecomatin.net/cameroun-plus-de-21-000-pme-ont-ete-creees-en-2024-selon-le-gouvernement" },
   ] satisfies Source[],
-  steps: [
-    { zone: "Cameroun", detail: "Douala et Yaoundé d’abord, commerces de matériaux puis tout commerce qui tient un stock" },
-    { zone: "CEMAC", detail: "Même monnaie, mêmes usages : le référentiel pays suffit, sans réécriture" },
-    { zone: "UEMOA", detail: "Franc CFA de l’Ouest, autres identifiants d’entreprise, même produit" },
-  ],
-  todo: "taille du marché en FCFA (nombre de commerces ciblés × prix annuel)",
 }
 
 export const BUSINESS_MODEL = {
@@ -206,7 +198,6 @@ export const BUSINESS_MODEL = {
     { title: "Vente des autres produits", text: "Facturation, RH, comptabilité, vendues à des clients déjà conquis." },
     { title: "Services financiers", text: "Commissions des partenaires sur le crédit aux entreprises vérifiées." },
   ],
-  todo: "grille de prix (FCFA par mois et par formule)",
 }
 
 /** true : oui ; false : non ; un texte : la nuance. */
@@ -222,12 +213,13 @@ export const COMPETITION = {
     { need: "Qui a fait quoi, et quand", values: [false, true, true] },
     { need: "S’ajoute à la facturation existante", values: [true, false, true] },
   ] satisfies { need: string; values: Verdict[] }[],
-  todo: "concurrents locaux et leur prix",
 }
 
 export type ProductStatus = "available" | "next" | "later"
 
-export type FamilyProduct = { name: string; text: string; status: ProductStatus }
+export type ProductName = "Stock" | "Facture" | "RH & Paie" | "Compta" | "Pay" | "Capital"
+
+export type FamilyProduct = { name: ProductName; text: string; status: ProductStatus }
 
 export const PRODUCT_STATUS_LABELS: Record<ProductStatus, string> = {
   available: "Disponible",
@@ -249,6 +241,147 @@ export const FAMILY = {
     "Un seul compte pour tous les logiciels",
     "Une entreprise vérifiée une fois, pour toute la famille",
     "Un abonnement par produit, une seule facture",
+  ],
+}
+
+/** L'état d'un produit de la famille, pour le dessiner partout de la même façon. */
+export function productStatus(name: ProductName): ProductStatus {
+  const product = FAMILY.products.find((candidate) => candidate.name === name)
+  if (!product) throw new Error(`Produit inconnu : ${name}`)
+  return product.status
+}
+
+/** La vision en une phrase, et les trois convictions qui la portent (D2, D21, D6). */
+export const VISION = {
+  statement:
+    "Donner à chaque PME d’Afrique francophone les outils de gestion d’une grande entreprise, pensés pour son comptoir, son téléphone et son réseau.",
+  beliefs: [
+    {
+      title: "Le logiciel s’adapte au terrain",
+      text: "Hors ligne, en FCFA, en français et en anglais, payé en mobile money, partagé sur WhatsApp.",
+    },
+    {
+      title: "Une donnée juste avant tout",
+      text: "Chaque mouvement est signé, daté et ne s’efface jamais : c’est la base de tout le reste.",
+    },
+    {
+      title: "La gestion ouvre le financement",
+      text: "Une entreprise qui tient ses comptes peut prouver ce qu’elle vaut, et emprunter pour grandir.",
+    },
+  ],
+}
+
+/** Pourquoi le stock est la porte d'entrée de la famille (D1). */
+export const WHY_STOCK = {
+  title: "Pourquoi commencer par le stock ?",
+  lead: "Pour un commerce, le stock est à la fois l’argent immobilisé et le premier geste de la journée.",
+  reasons: [
+    {
+      title: "L’argent du commerce",
+      text: "La marchandise immobilise la trésorerie : un carton perdu de vue, c’est de l’argent perdu.",
+    },
+    {
+      title: "Un usage de chaque jour",
+      text: "Chaque livraison et chaque sortie passent par l’application : l’habitude de toute l’équipe, pas seulement du gérant.",
+    },
+    {
+      title: "Rien à remplacer",
+      text: "La facturation déjà en place reste là (constaté sur le terrain) : Kreskala s’ajoute sans changer la caisse.",
+    },
+    {
+      title: "La donnée de départ",
+      text: "Achats, sorties, pertes, valeur du stock : ce dont la facturation, la comptabilité et le financement auront besoin.",
+    },
+  ],
+}
+
+/** Les étapes de la vie d'une PME, chacune couverte par un logiciel de la famille, dans l'ordre. */
+export const BUSINESS_CYCLE = {
+  title: "Une donnée saisie une fois, utilisée partout.",
+  lead: "Chaque logiciel couvre une étape de la vie de la PME et passe le relais au suivant, sans ressaisie.",
+  steps: [
+    { verb: "Acheter", product: "Stock", text: "Commande au fournisseur, réception au carton près." },
+    { verb: "Stocker", product: "Stock", text: "Dépôts, inventaires, alertes, valeur du stock." },
+    { verb: "Vendre", product: "Facture", text: "La facture crée la sortie de stock." },
+    { verb: "Encaisser", product: "Pay", text: "Le paiement mobile money se rapproche de sa facture." },
+    { verb: "Comptabiliser", product: "Compta", text: "Écritures tirées des ventes, achats et stocks, au plan SYSCOHADA." },
+    { verb: "Financer", product: "Capital", text: "L’historique fiable ouvre le crédit fournisseur." },
+  ] satisfies { verb: string; product: ProductName; text: string }[],
+  alongside: {
+    verb: "Payer l’équipe",
+    product: "RH & Paie",
+    text: "Contrats, présences, bulletins : chaque paie devient une écriture comptable.",
+  } satisfies { verb: string; product: ProductName; text: string },
+}
+
+/** Ce que la plateforme apporte à chaque produit de la famille (D3, D5, D6, D7, D39). */
+export const PLATFORM = {
+  title: "Ce que chaque nouveau logiciel hérite.",
+  lead: "La plateforme est construite une fois. Chaque produit de la famille part de cette base au lieu de la refaire.",
+  capabilities: [
+    { key: "account", title: "Un seul compte", text: "Une connexion pour tous les logiciels de la famille." },
+    {
+      key: "verified",
+      title: "Une entreprise vérifiée une fois",
+      text: "Vérification progressive et non bloquante : une entreprise informelle commence tout de suite.",
+    },
+    {
+      key: "country",
+      title: "Un référentiel pays",
+      text: "Langue, monnaie, identifiants et taxes sont des réglages : un nouveau pays, pas de réécriture.",
+    },
+    { key: "offline", title: "Hors ligne d’abord", text: "Le travail continue sans réseau et se synchronise sans doublon." },
+    { key: "ai", title: "L’IA qui prépare", text: "La voix et la photo préparent la saisie ; l’humain valide toujours." },
+    { key: "billing", title: "Un abonnement par produit", text: "Payé en mobile money, une seule facture pour toute la famille." },
+  ],
+} as const
+
+export type PlatformCapability = (typeof PLATFORM.capabilities)[number]["key"]
+
+/** Le cercle vertueux de la gestion au financement, dans l'ordre où il tourne (D6). */
+export const FLYWHEEL = {
+  title: "Un cercle vertueux : la gestion ouvre le financement.",
+  steps: [
+    { title: "Le commerçant gère", text: "Son stock, puis ses ventes et sa comptabilité, au quotidien." },
+    { title: "Ses données deviennent fiables", text: "Mouvements signés, valeur du stock, historique complet." },
+    { title: "Son entreprise est vérifiée", text: "RCCM et NIU validés, à son rythme." },
+    { title: "Il accède au crédit", text: "Crédit fournisseur et financement du stock, avec des partenaires." },
+  ],
+  informal: {
+    value: "85,4 %",
+    text: "des entreprises camerounaises sont informelles. Kreskala les accepte dès le premier jour et les accompagne vers la vérification : c’est là que le financement devient possible.",
+    source: {
+      label: "INS, 3e recensement général des entreprises (RGE-3, 2023), cité par EcoMatin",
+      href: "https://ecomatin.net/cameroun-les-cinq-lecons-du-recensement-general-des-entreprises",
+    } satisfies Source,
+  },
+}
+
+/** L'extension pays par pays, du Cameroun à l'Afrique francophone (D2, D3). */
+export const AMBITION = {
+  title: "L’ambition : le logiciel de gestion des PME d’Afrique francophone.",
+  lead: "Le même produit s’étend pays par pays, parce que ce qui compte pour une PME y est partout le même.",
+  steps: [
+    {
+      zone: "Cameroun",
+      detail: "Le point de départ : Douala et Yaoundé, les commerces de matériaux, puis tout commerce qui tient un stock.",
+      countries: [],
+    },
+    {
+      zone: "CEMAC",
+      detail: "Même franc CFA, mêmes usages : le référentiel pays suffit.",
+      countries: ["Gabon", "Congo", "Tchad", "Centrafrique", "Guinée équatoriale"],
+    },
+    {
+      zone: "UEMOA",
+      detail: "Franc CFA de l’Ouest, autres identifiants fiscaux : un réglage, pas une réécriture.",
+      countries: ["Côte d’Ivoire", "Sénégal", "et toute l’Afrique de l’Ouest francophone"],
+    },
+  ] satisfies { zone: string; detail: string; countries: string[] }[],
+  common: [
+    { title: "Un même droit des affaires", text: "L’OHADA : le RCCM, le plan comptable SYSCOHADA." },
+    { title: "Une même façon de payer", text: "Le franc CFA et le mobile money." },
+    { title: "Un même terrain", text: "Réseau instable, coupures de courant, WhatsApp partout." },
   ],
 }
 
@@ -287,27 +420,39 @@ export const ROADMAP = [
   { when: "2028", items: ["CEMAC puis UEMOA", "Kreskala RH & Paie", "Premiers partenaires financiers"] },
 ]
 
-export const TEAM = {
-  founder: { name: "Jean Ronald Mboumgni", role: "Fondateur" },
-  todos: ["parcours du fondateur", "autres membres de l’équipe et conseillers"],
+/** Ce qui est fait, daté d'après DECISIONS.md : le projet démarre le 12 octobre 2026. */
+export const MILESTONES = {
+  title: "En six semaines, du questionnaire terrain à un produit en ligne.",
+  steps: [
+    {
+      when: "12 octobre 2026",
+      text: "Cadrage sur le terrain avec le contrôleur de stock d’un commerce de matériaux à Douala. Marché, architecture et marque choisis.",
+    },
+    {
+      when: "14 et 15 octobre",
+      text: "Le cœur du stock : réceptions, sorties, transferts, casse, inventaires, lots et nuances, codes-barres, hors ligne.",
+    },
+    { when: "21 octobre", text: "En ligne sur un environnement de recette, mis à jour automatiquement à chaque version." },
+    { when: "30 octobre au 3 novembre", text: "Audit de bout en bout sur ordinateur et téléphone, défauts corrigés." },
+    { when: "23 et 24 novembre", text: "Valeur du stock, achats, suggestions de réapprovisionnement, finition de l’interface." },
+  ],
 }
 
-export const TRACTION = {
-  facts: ["Application en ligne en recette, déployée à chaque version"],
-  todos: ["clients pilotes et lettres d’intention", "retours chiffrés de la recette"],
-}
+export const FOUNDER = { name: "Jean Ronald Mboumgni", role: "Fondateur" }
 
 export const ASK = {
-  todo: "montant recherché",
+  title: "Ce que nous recherchons : des partenaires pour passer de la recette au marché.",
   uses: [
     { title: "Produit", text: "IA, paiement mobile money, Kreskala Facture." },
     { title: "Commercial terrain", text: "Une équipe de démonstration à Douala et Yaoundé." },
     { title: "Exploitation", text: "Hébergement, support client, sécurité des données." },
   ],
-  usesTodo: "répartition en pourcentage et jalons visés avec ce financement",
 }
 
 export const CLOSING = {
   signature: "Votre stock, au carton près.",
-  todo: "adresse e-mail et téléphone de contact",
+  contact: {
+    email: "jeroboumg@gmail.com",
+    phone: { label: "+237 6 57 61 32 11", href: "tel:+237657613211" },
+  },
 }

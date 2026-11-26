@@ -44,6 +44,6 @@ export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } =
     // Les bibliothèques chargées à la demande (PDF, étiquettes, lecteur de codes de secours) ne
     // servent pas sur le terrain : gardées à leur premier usage, pas à l'installation.
     maximumFileSizeToCacheInBytes: PRECACHE_MAX_FILE_BYTES,
-    // La présentation aux investisseurs (D61, temporaire) ne sert pas sur le terrain.
+    // La présentation de Kreskala (D61, temporaire) ne sert pas sur le terrain.
     globIgnores: ["**/node_modules/**/*", `public${DECK_MEDIA_ROOT}/**`],
   })

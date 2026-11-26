@@ -1,79 +1,52 @@
 import { cn } from "@/lib/utils"
 
-import type { Chapter } from "../_content/deck-content"
+import type { Chapter, Source } from "../_content/deck-content"
 
-/** brand : vert profond de la charte, réservé aux moments de marque (couverture, fin). */
+/**
+ * Format d'une diapositive, en pixels CSS avant mise à l'échelle : un 16:9 dessiné une fois, que le
+ * Deck agrandit ou réduit à la taille de l'écran, comme une diapositive PowerPoint. Les tailles de
+ * texte des diapositives sont donc en pixels, à l'échelle de ce format.
+ */
+export const SLIDE_SIZE = { width: 1600, height: 900 } as const
+
+/** brand : vert profond de la charte, réservé aux moments de marque (couverture, vision, fin). */
 export type SlideTone = "paper" | "brand"
 
-/** regular : colonne de lecture ; wide : une démonstration à lire en grand (vidéo, capture). */
-export type SlideWidth = "regular" | "wide"
-
-const WIDTH_CLASSES: Record<SlideWidth, string> = {
-  regular: "max-w-6xl",
-  wide: "max-w-screen-2xl",
-}
-
-/** Attributs lus par le Deck pour la navigation : une section par diapositive. */
-export const SlideAttributes = {
-  slide: "data-slide",
-  chapter: "data-chapter",
-  tone: "data-tone",
-} as const
-
-type SlideProps = {
+/** Une diapositive du Deck : son contenu, et ce que la barre et le sommaire en disent. */
+export type DeckSlide = {
+  /** Ancre de l'adresse (#id) : un lien envoyé ouvre la présentation sur cette diapositive. */
   id: string
   chapter: Chapter
-  /** Nom lu par les lecteurs d'écran à l'arrivée sur la diapositive. */
+  /** Titre court, lu par les lecteurs d'écran et listé dans le sommaire. */
   label: string
   tone?: SlideTone
-  width?: SlideWidth
-  className?: string
-  children: React.ReactNode
+  /** Sans le bandeau commun (logo, chapitre, numéro) : la couverture et la fin portent le logo en grand. */
+  bare?: boolean
+  content: React.ReactNode
 }
 
-export function Slide({ id, chapter, label, tone = "paper", width = "regular", className, children }: SlideProps) {
-  return (
-    <section
-      id={id}
-      aria-label={label}
-      {...{ [SlideAttributes.slide]: "", [SlideAttributes.chapter]: chapter, [SlideAttributes.tone]: tone }}
-      className={cn(
-        "relative flex snap-start flex-col justify-center px-5 pt-24 pb-16 sm:px-8 md:min-h-dvh md:px-12 lg:px-20",
-        "print:min-h-0 print:break-after-page print:py-10",
-        tone === "brand" ? "bg-emerald-950 text-white" : "bg-background text-foreground",
-        className
-      )}
-    >
-      <div className={cn("mx-auto w-full", WIDTH_CLASSES[width])}>{children}</div>
-    </section>
-  )
-}
+/**
+ * Grand chiffre d'une diapositive. En sans-serif à chiffres de chasse fixe plutôt qu'en mono : la mono
+ * donne à la virgule et à l'espace la largeur d'un chiffre, et « 85,4 % » ou « 430 011 » se disloquent.
+ */
+export const SLIDE_FIGURE = "leading-none font-semibold tracking-[-0.035em] tabular-nums"
 
 export function SlideTitle({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <h2
-      className={cn(
-        "max-w-4xl text-3xl leading-[1.12] font-semibold tracking-[-0.025em] text-balance sm:text-4xl lg:text-5xl",
-        className
-      )}
-    >
+    <h2 className={cn("max-w-[68rem] text-[54px] leading-[1.07] font-semibold tracking-[-0.03em] text-balance", className)}>
       {children}
     </h2>
   )
 }
 
 export function SlideLead({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <p className={cn("mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground lg:text-xl", className)}>
-      {children}
-    </p>
-  )
+  return <p className={cn("mt-5 max-w-[50rem] text-[24px] leading-[1.5] text-pretty text-muted-foreground", className)}>{children}</p>
 }
 
 /** Sources d'une diapositive, en pied : un chiffre cité se vérifie. */
-export function SlideSources({ sources }: { sources: { label: string; href: string }[] }) {
+export function SlideSources({ sources, className }: { sources: Source[]; className?: string }) {
   return (
-    <ol className="mt-10 space-y-1 text-xs text-muted-foreground">
+    <ol className={cn("space-y-1 text-[15px] text-muted-foreground", className)}>
       {sources.map((source, index) => (
         <li key={source.href}>
           <span className="num">{index + 1}.</span>{" "}
