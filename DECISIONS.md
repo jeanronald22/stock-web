@@ -679,3 +679,13 @@ Suite de la passe écran par écran (D51), rubrique Opérations.
 - **Fiche commande, téléphone** : le tableau ne montre que l'article et le reste à livrer, la quantité commandée dessous (« sur 3 m ») ; il ne déborde plus.
 - **Fiche commande** : informations à la largeur de leur contenu et ligne du montant à la taille du tableau, comme la fiche d'un bon.
 - **Liste des commandes** : les onglets utilisent `StatusTabs` (ils étaient recopiés à la main) ; sur téléphone ils défilent au lieu de passer à la ligne.
+
+## D61. Présentation de Kreskala, temporaire (2026-11-26)
+
+Une présentation à l'écran pour les premiers investisseurs, servie par l'application le temps de la levée, puis supprimée.
+
+- **Où** : la route publique `/presentation` (titre « La vision »), hors des moteurs de recherche (`robots: noindex`). Tout tient dans `app/presentation` (contenu dans `_content/deck-content.ts`, diapositives par chapitre dans `_slides`) et `public/presentation` (captures, vidéos). On la supprime d'un bloc avec la route et l'exclusion du service worker (`app/serwist/[path]/route.ts`).
+- **Forme** : des diapositives horizontales en 16:9, comme un PowerPoint. Chacune est dessinée une fois sur un format fixe de 1600 × 900 que l'écran agrandit ou réduit ; elles défilent de côté au clavier (flèches, espace, Page précédente et suivante, Début, Fin) ou d'un glissement du doigt. La barre du bas donne le sommaire par chapitre, le numéro, l'export PDF (une diapositive par page à l'impression) et le plein écran. L'adresse suit la diapositive (`#vision`) pour partager un lien précis. Sur un téléphone en portrait, la diapositive reste entière et une ligne invite à tourner l'écran.
+- **Récit** : le problème, le produit (une démonstration par fonctionnalité), le marché, puis la vision en neuf diapositives (mission, pourquoi le stock d'abord, famille de logiciels, cycle de la PME, plateforme commune, cercle vertueux jusqu'au financement, horizons, ambition CEMAC puis UEMOA, feuille de route), l'avancement, ce que nous recherchons et le contact du fondateur.
+- **Démonstrations** : une vidéo muette par fonctionnalité, tournée sur les écrans réels avec les données de démonstration (projet Remotion `video/`, hors dépôt), à un rythme qui laisse lire chaque écran. Elle ne se charge qu'à l'écran (`preload="none"`), ne joue pas avec « réduire les animations » et s'agrandit en plein écran pour lire l'interface. Vidéos en 1080p (H.264, environ 40 Mo au total) ; gardées hors du préchargement hors ligne, comme les captures.
+- **Pas de texte provisoire** : seuls des faits établis sont affichés (chiffres sourcés, jalons datés, produits marqués disponible, prochain ou plus tard). Les montants non arrêtés (taille du marché en FCFA, prix, levée) ne sont pas affichés.

@@ -1,6 +1,7 @@
 import { createSerwistRoute } from "@serwist/turbopack"
 import { randomUUID } from "node:crypto"
 
+import { DECK_MEDIA_ROOT } from "@/app/presentation/_content/deck-content"
 import { Routes } from "@/lib/routes"
 
 /**
@@ -43,4 +44,6 @@ export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } =
     // Les bibliothèques chargées à la demande (PDF, étiquettes, lecteur de codes de secours) ne
     // servent pas sur le terrain : gardées à leur premier usage, pas à l'installation.
     maximumFileSizeToCacheInBytes: PRECACHE_MAX_FILE_BYTES,
+    // La présentation de Kreskala (D61, temporaire) ne sert pas sur le terrain.
+    globIgnores: ["**/node_modules/**/*", `public${DECK_MEDIA_ROOT}/**`],
   })
